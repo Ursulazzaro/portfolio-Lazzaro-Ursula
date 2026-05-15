@@ -11,35 +11,6 @@ JavaScript Vanilla
 FontAwesome
 LocalStorage API
 
-
-📁 Estructura del proyecto
-portfolio-ursula/
-│
-├── CSS/
-│   └── style.css
-│
-├── img/
-│   ├── Fondo.png
-│   ├── foto-ursula.jpg
-│   ├── ey.png
-│   ├── mercado-central.png
-│   ├── papeltec.png
-│   ├── proyecto-padel.png
-│   └── proyecto-portfolio.png
-│
-├── js/
-│   ├── admin.js
-│   ├── auth.js
-│   ├── data.js
-│   └── main.js
-│
-├── pages/
-│   ├── admin-home.html
-│   └── admin-login.html
-│
-├── index.html
-└── README.md
-
 El proyecto fue adaptado para:
 Desktop
 Tablet
