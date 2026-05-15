@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Portfolio</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="admin-page">
+
+    <section class="admin-shell">
+
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <img id="previewFotoPerfil" src="" alt="Foto de perfil admin">
+                <h2 id="previewNombre"></h2>
+                <p>Panel administrador</p>
+            </div>
+
+            <nav class="admin-menu">
+                <button class="admin-menu-btn active" onclick="mostrarPanel('panelResumen', this)">
+                    <i class="fa-solid fa-chart-simple"></i> Resumen
+                </button>
+
+                <button class="admin-menu-btn" onclick="mostrarPanel('panelPerfil', this)">
+                    <i class="fa-solid fa-user-pen"></i> Perfil
+                </button>
+
+                <button class="admin-menu-btn" onclick="mostrarPanel('panelExperiencia', this)">
+                    <i class="fa-solid fa-briefcase"></i> Experiencia
+                </button>
+
+                <button class="admin-menu-btn" onclick="mostrarPanel('panelProyectos', this)">
+                    <i class="fa-solid fa-code"></i> Proyectos
+                </button>
+
+                <button class="admin-menu-btn" onclick="mostrarPanel('panelTecnologias', this)">
+                    <i class="fa-solid fa-layer-group"></i> Tecnologías
+                </button>
+
+                <button class="admin-menu-btn" onclick="mostrarPanel('panelSeguridad', this)">
+                    <i class="fa-solid fa-shield-halved"></i> Seguridad
+                </button>
+
+                <button class="admin-menu-btn danger" onclick="mostrarPanel('panelRestaurar', this)">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Restaurar
+                </button>
+            </nav>
+
+            <div class="admin-sidebar-actions">
+                <a href="../index.html" class="boton boton-secundario boton-full">
+                    <i class="fa-solid fa-eye"></i> Ver portfolio
+                </a>
+
+                <button class="boton boton-peligro boton-full" onclick="cerrarSesion()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <p class="section-label">Dashboard</p>
+                    <h1>Centro de administración</h1>
+                    <span>Gestioná tu portfolio desde un solo lugar.</span>
+                </div>
+
+                <div class="admin-topbar-links">
+                    <a id="previewGithub" target="_blank" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a id="previewLinkedin" target="_blank" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a id="previewEmail" aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </header>
+
+            <section id="panelResumen" class="admin-tab active">
+                <div class="admin-stats-grid">
+                    <article class="stat-card">
+                        <i class="fa-solid fa-user"></i>
+                        <div>
+                            <h3 id="statNombre"></h3>
+                            <p>Perfil activo</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <div>
+                            <h3 id="statExperiencia"></h3>
+                            <p>Experiencias cargadas</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <i class="fa-solid fa-code"></i>
+                        <div>
+                            <h3 id="statProyectos"></h3>
+                            <p>Proyectos cargados</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <div>
+                            <h3 id="statTecnologias"></h3>
+                            <p>Tecnologías cargadas</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="panelPerfil" class="admin-tab">
+                <article class="admin-panel">
+                    <div class="admin-header">
+                        <i class="fa-solid fa-user-pen admin-icon"></i>
+                        <h1>Editar perfil</h1>
+                        <p>Modificá los datos principales visibles en el portfolio.</p>
+                    </div>
+
+                    <div class="admin-grid-form">
+                        <div class="form-grupo">
+                            <label for="adminNombre">Nombre completo</label>
+                            <input type="text" id="adminNombre">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="adminTitulo">Título profesional</label>
+                            <input type="text" id="adminTitulo">
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="adminFrase">Frase principal</label>
+                        <input type="text" id="adminFrase">
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="adminSobreMi">Sobre mí</label>
+                        <textarea id="adminSobreMi"></textarea>
+                    </div>
+
+                    <div class="admin-grid-form">
+                        <div class="form-grupo">
+                            <label for="adminEmail">Email</label>
+                            <input type="email" id="adminEmail">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="adminFotoPerfil">Foto de perfil</label>
+                            <input type="text" id="adminFotoPerfil" placeholder="img/foto-ursula.jpg">
+                            <input type="file" id="adminFotoPerfilArchivo" accept="image/*" onchange="cargarImagenPerfil(event)">
+                        </div>
+                    </div>
+
+                    <div class="admin-grid-form">
+                        <div class="form-grupo">
+                            <label for="adminGithub">GitHub</label>
+                            <input type="text" id="adminGithub">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="adminLinkedin">LinkedIn</label>
+                            <input type="text" id="adminLinkedin">
+                        </div>
+                    </div>
+
+                    <button class="boton" onclick="guardarPerfil()">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar perfil
+                    </button>
+
+                    <p id="mensajePerfil" class="mensaje"></p>
+                </article>
+            </section>
+
+            <section id="panelExperiencia" class="admin-tab">
+                <article class="admin-panel">
+                    <div class="admin-header">
+                        <i class="fa-solid fa-briefcase admin-icon"></i>
+                        <h1>Experiencia laboral</h1>
+                        <p>Editá cada experiencia como una card individual.</p>
+                    </div>
+
+                    <div id="adminExperienciaCards" class="admin-items-grid"></div>
+
+                    <div class="admin-actions-row">
+                        <button class="boton boton-secundario" onclick="agregarExperiencia()">
+                            <i class="fa-solid fa-plus"></i> Agregar experiencia
+                        </button>
+
+                        <button class="boton" onclick="guardarExperiencia()">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar experiencia
+                        </button>
+                    </div>
+
+                    <p id="mensajeExperiencia" class="mensaje"></p>
+                </article>
+            </section>
+
+            <section id="panelProyectos" class="admin-tab">
+                <article class="admin-panel">
+                    <div class="admin-header">
+                        <i class="fa-solid fa-code admin-icon"></i>
+                        <h1>Proyectos</h1>
+                        <p>Editá imagen, categoría, descripción y link de cada proyecto.</p>
+                    </div>
+
+                    <div id="adminProyectoCards" class="admin-items-grid"></div>
+
+                    <div class="admin-actions-row">
+                        <button class="boton boton-secundario" onclick="agregarProyecto()">
+                            <i class="fa-solid fa-plus"></i> Agregar proyecto
+                        </button>
+
+                        <button class="boton" onclick="guardarProyectos()">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar proyectos
+                        </button>
+                    </div>
+
+                    <p id="mensajeProyectos" class="mensaje"></p>
+                </article>
+            </section>
+
+            <section id="panelTecnologias" class="admin-tab">
+                <article class="admin-panel">
+                    <div class="admin-header">
+                        <i class="fa-solid fa-layer-group admin-icon"></i>
+                        <h1>Tecnologías</h1>
+                        <p>Editá cada tecnología como una card individual.</p>
+                    </div>
+
+                    <div id="adminTecnologiaCards" class="admin-items-grid"></div>
+
+                    <div class="admin-actions-row">
+                        <button class="boton boton-secundario" onclick="agregarTecnologia()">
+                            <i class="fa-solid fa-plus"></i> Agregar tecnología
+                        </button>
+
+                        <button class="boton" onclick="guardarTecnologias()">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar tecnologías
+                        </button>
+                    </div>
+
+                    <p id="mensajeTecnologias" class="mensaje"></p>
+                </article>
+            </section>
+
+            <section id="panelSeguridad" class="admin-tab">
+                <article class="admin-panel">
+                    <div class="admin-header">
+                        <i class="fa-solid fa-shield-halved admin-icon"></i>
+                        <h1>Seguridad</h1>
+                        <p>Actualizá usuario y contraseña con clave de seguridad.</p>
+                    </div>
+
+                    <div class="password-question">
+                        <p>¿Querés cambiar tu contraseña?</p>
+                        <button class="boton boton-secundario" onclick="mostrarCambioPassword()">
+                            <i class="fa-solid fa-key"></i> Abrir formulario
+                        </button>
+                    </div>
+
+                    <div id="passwordBox" class="password-box oculto">
+                        <div class="form-grupo">
+                            <label for="claveSeguridad">Clave de seguridad de 4 dígitos</label>
+                            <input type="password" id="claveSeguridad" maxlength="4">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="nuevoUsuario">Usuario</label>
+                            <input type="text" id="nuevoUsuario">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="nuevaPassword">Nueva contraseña</label>
+                            <input type="password" id="nuevaPassword">
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="confirmarPassword">Confirmar contraseña</label>
+                            <input type="password" id="confirmarPassword">
+                        </div>
+
+                        <button class="boton boton-full" onclick="cambiarCredenciales()">
+                            <i class="fa-solid fa-shield-halved"></i> Actualizar acceso
+                        </button>
+
+                        <p id="mensajeCredenciales" class="mensaje"></p>
+                    </div>
+                </article>
+            </section>
+
+            <section id="panelRestaurar" class="admin-tab">
+                <article class="admin-panel danger-zone">
+                    <div class="admin-header">
+                        <i class="fa-solid fa-triangle-exclamation admin-icon"></i>
+                        <h1>Zona de restauración</h1>
+                        <p>Vuelve todos los datos del portfolio a los valores originales.</p>
+                    </div>
+
+                    <button class="boton boton-peligro boton-full" onclick="restaurarTodo()">
+                        <i class="fa-solid fa-rotate-left"></i> Restaurar todo
+                    </button>
+
+                    <p id="mensajeRestaurar" class="mensaje"></p>
+                </article>
+            </section>
+
+        </main>
+    </section>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

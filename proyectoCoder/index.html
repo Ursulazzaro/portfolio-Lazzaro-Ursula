@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Ursula Lazzaro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+    <a href="pages/admin-home.html" id="volverAdmin" class="volver-admin oculto"><i class="fa-solid fa-arrow-left"></i>Volver al perfil</a>
+
+    <nav class="barra-nav">
+        <a href="#inicio"><i class="fa-solid fa-house"></i> Inicio</a>
+        <a href="#sobre-mi"><i class="fa-solid fa-user"></i> Sobre mí</a>
+        <a href="#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
+        <a href="#proyectos"><i class="fa-solid fa-code"></i> Proyectos</a>
+        <a href="#tecnologias"><i class="fa-solid fa-layer-group"></i> Tecnologías</a>
+        <a href="#contacto"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
+        <a href="pages/admin-login.html"><i class="fa-solid fa-lock"></i> Admin</a>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <p class="hero-saludo">Hola, soy Ursula Lazzaro 👋</p>
+
+            <h1>
+                <span>FrontEnd</span>
+                <strong>Developer</strong>
+            </h1>
+
+            <h2 id="titulo"></h2>
+            <p id="frase"></p>
+
+            <div class="social-buttons">
+                <a id="githubHero" class="social-btn" target="_blank" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a id="linkedinHero" class="social-btn" target="_blank" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="sobre-mi" class="seccion">
+            <h2>Sobre mí</h2>
+
+            <div class="about-container">
+                <img id="fotoPerfil" src="img/foto-ursula.jpg" alt="Foto de Ursula" class="foto-circular">
+
+                <div class="about-text">
+                    <p id="sobreMi"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="seccion">
+            <h2>Experiencia</h2>
+            <div id="experiencia-lista" class="grid"></div>
+        </section>
+
+        <section id="proyectos" class="seccion">
+            <h2>Proyectos</h2>
+            <div id="proyectos-lista" class="grid"></div>
+        </section>
+
+        <section id="tecnologias" class="seccion">
+            <h2>Tecnologías</h2>
+            <div id="tecnologias-lista" class="grid"></div>
+        </section>
+
+        <section id="contacto" class="contact-section">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <p class="section-label">Contacto</p>
+                    <h2>¿Querés contactarme?</h2>
+                    <p>
+                        Completá el formulario y recibo tu mensaje directamente en mi correo.
+                    </p>
+
+                    <div class="contact-links">
+                        <a id="emailFooter" href="#">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span id="email"></span>
+                        </a>
+
+                        <a id="githubFooter" href="#" target="_blank">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                        <a id="linkedinFooter" href="#" target="_blank">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <form
+                    class="contact-form"
+                    action="https://formspree.io/f/TU_ID_DE_FORMULARIO"
+                    method="POST"
+                >
+                    <input type="hidden" name="_subject" value="Nuevo contacto desde portfolio">
+
+                    <input type="text" name="nombre" placeholder="Tu nombre" required>
+                    <input type="email" name="email" placeholder="Tu email" required>
+                    <input type="text" name="motivo" placeholder="Motivo del contacto" required>
+                    <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+
+                    <button type="submit" class="boton boton-full">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar mensaje
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Ursula Lazzaro. Portfolio desarrollado con HTML, CSS y JavaScript.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
