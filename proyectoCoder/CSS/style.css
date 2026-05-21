@@ -120,9 +120,9 @@ body {
 
 .hero h1 strong {
     display: block;
-    font-size: clamp(2.3rem, 6vw, 4.2rem);
-    color: white;
-    text-shadow: 0 5px 18px rgba(0,0,0,0.7);
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    line-height: 1;
+    margin-bottom: 10px;
 }
 
 .hero h2 {
