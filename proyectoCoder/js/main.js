@@ -1,4 +1,4 @@
-const datos = datosSegunIdioma(obtenerDatos());
+const datos = datosSegunIdioma(window.portfolioData || obtenerDatos());
 aplicarIdioma();
 document.documentElement.classList.add("js");
 const menu = document.getElementById("menu-principal");

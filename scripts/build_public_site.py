@@ -15,7 +15,7 @@ shutil.copytree(src / "img", out / "img", dirs_exist_ok=True)
 (out / "js").mkdir()
 for name in ("cv.html", "cv-en.html", "administracion.html"):
     shutil.copy2(src / name, out / name)
-for name in ("contenido.js", "idioma.js", "contacto.js", "editor.js"):
+for name in ("contenido.js", "idioma.js", "contacto.js", "editor.js", "firebase-config.mjs", "firebase-service.mjs", "public-bootstrap.mjs", "admin-login.mjs"):
     shutil.copy2(src / "js" / name, out / "js" / name)
 
 page = (src / "index.html").read_text(encoding="utf-8")

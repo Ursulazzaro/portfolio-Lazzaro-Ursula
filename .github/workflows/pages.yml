@@ -23,7 +23,7 @@ jobs:
         run: python3 scripts/build_public_site.py
       - name: Validate JavaScript
         run: |
-          for file in _site/js/*.js; do node --check "$file" || exit 1; done
+          for file in _site/js/*.js _site/js/*.mjs; do node --check "$file" || exit 1; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

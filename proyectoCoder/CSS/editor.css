@@ -1,1 +1,10 @@
 .editor { padding: 44px 0 70px; max-width: 900px; }.editor h1 { font-size: clamp(2rem,5vw,3rem); margin-bottom: 15px; }.editor > p { color: var(--gris); max-width: 760px; }.editor-nota { margin: 12px 0; color: var(--rosa) !important; }.editor-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }.editor button { cursor: pointer; }.editor fieldset { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 20px; margin: 20px 0; min-width: 0; }.editor legend { padding: 0 8px; color: var(--rosa); font-weight: bold; }.editor label { display: block; color: var(--gris); font-size: .85rem; margin-top: 10px; }.editor input,.editor textarea { width: 100%; background: var(--bg); color: var(--texto); border: 1px solid var(--line); border-radius: 7px; padding: 10px; font: inherit; }.editor textarea { resize: vertical; }.editor-item { border-top: 1px solid var(--line); margin: 15px 0; padding: 10px 0; }.editor-item:first-of-type { border-top: 0; }.editor-item h3 { font-size: 1rem; margin: 10px 0; }.editor-instrucciones { border-top: 1px solid var(--line); padding-top: 24px; }.editor-instrucciones p { margin: 10px 0; color: var(--gris); }#editor-status { min-height: 24px; color: var(--rosa); }
+[hidden] { display: none !important; }
+.login-admin { max-width: 430px; margin: 40px auto; padding: clamp(22px,5vw,36px); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.login-admin h1 { font-size: 2rem; }
+.login-admin > p { color: var(--gris); }
+.login-form { display: grid; gap: 8px; margin: 20px 0; }
+.login-form .boton { margin-top: 12px; }
+.login-form .boton:disabled { opacity: .5; cursor: not-allowed; }
+#login-status { margin-bottom: 15px; font-size: .9rem; }
+.admin-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }

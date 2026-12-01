@@ -12,7 +12,7 @@ Soy estudiante avanzada de Ingeniería en Sistemas de la Información en la UTN 
 - Navegación en español e inglés, con selector de idioma.
 - CV público resumido en ambos idiomas, descargable como HTML y preparado para imprimir o guardar como PDF.
 - Formulario de contacto preparado para Formspree, correo y LinkedIn.
-- Editor visual de contenido con publicación autenticada mediante GitHub.
+- Panel de administración con Firebase Authentication y guardado en Firestore (requiere configuración).
 
 ## Tecnologías
 
@@ -69,11 +69,22 @@ python scripts/build_public_site.py
 python -m http.server 8000 --directory _site
 ```
 
-El script prepara el sitio público en `_site` sin el panel de autenticación local ni sus credenciales. Incluye un editor de borradores que permite copiar o descargar `contenido.js` y publicar a través del editor autenticado de GitHub. Para la primera publicación, entrar en Settings → Pages y elegir GitHub Actions como origen. En Actions, ejecutar `Publish public portfolio` desde la rama `master`. Una vez habilitado Pages, los cambios en el código fuente disparan el workflow `Publish public portfolio`.
+El script prepara el sitio público en `_site` sin el panel de autenticación local ni sus credenciales. Incluye un panel que solo habilita la edición después de autenticar el UID autorizado. Los cambios se guardan en Firestore y el sitio público los consulta, con respaldo estático si el servicio no está disponible. Para la primera publicación, entrar en Settings → Pages y elegir GitHub Actions como origen. En Actions, ejecutar `Publish public portfolio` desde la rama `master`. Una vez habilitado Pages, los cambios en el código fuente disparan el workflow `Publish public portfolio`.
 
 La demo original se abre en `http://localhost:8000/pages/admin-login.html`. Para probar la demo local, se pueden usar las credenciales de ejemplo definidas en `js/data.js`. No son credenciales reales.
 
 La demo local usa almacenamiento del navegador: no tiene autenticación de servidor ni modifica la página pública. No debe utilizarse para guardar datos sensibles. El contacto por correo y LinkedIn está disponible. Para habilitar el formulario, crear una cuenta en Formspree, verificar el correo y guardar el endpoint `https://formspree.io/f/ID` en `contactoEndpoint` de `js/contenido.js`. El formulario no simula envíos si no hay endpoint.
+
+## Activar el acceso de administración
+
+1. Crear un proyecto en Firebase Console (sin activar facturación si no se necesita).
+2. Registrar una aplicación web y habilitar Authentication → Email/Password.
+3. Crear manualmente la cuenta administradora en Authentication → Users. Copiar su UID. No se incluye un formulario de registro.
+4. Crear Cloud Firestore en modo producción y publicar el contenido de `firestore.rules`, sustituyendo `REEMPLAZAR_UID_ADMIN` por el UID real. Solo ese UID puede escribir en `portfolio/publico`. El contenido de ese documento es público; no guardar secretos.
+5. En `proyectoCoder/js/firebase-config.mjs`, sustituir `null` por el objeto de configuración web y completar `adminUid` con el mismo UID. No incluir contraseñas, tokens privados ni claves de servicio. Añadir `ursulazzaro.github.io` a los dominios autorizados de Authentication si corresponde.
+6. Guardar los cambios en GitHub. Abrir Administración, iniciar sesión y probar el guardado. Comprobar también que otra cuenta no puede escribir y que cerrar sesión oculta el editor.
+
+Sin configuración, la administración permanece bloqueada y el sitio utiliza los datos estáticos. Firebase Authentication verifica la sesión y las reglas de Firestore controlan el acceso de escritura. Los CV y traducciones detalladas siguen editándose en GitHub.
 
 ## Proyectos
 

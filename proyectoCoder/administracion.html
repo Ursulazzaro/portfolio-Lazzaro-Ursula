@@ -1,11 +1,29 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administración | Portfolio</title><link rel="stylesheet" href="CSS/portfolio.css"><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="CSS/editor.css"></head>
 <body><header class="site-nav"><a class="marca" href="index.html">UL<span>.</span></a><a href="index.html">Volver al portfolio</a></header>
-<main class="editor"><p class="section-label">Administración de contenido</p><h1>Editar mi portfolio</h1>
-<p>Prepará los cambios desde este panel. Para publicarlos, copiá el archivo generado y guardalo en GitHub con tu cuenta. El sitio se actualiza automáticamente después del commit. Los borradores de este panel no son cambios públicos.</p>
+<main class="editor">
+<section id="login-admin" class="login-admin">
+    <p class="section-label">Acceso privado</p>
+    <h1>Administración</h1>
+    <p>Ingresá con tu cuenta para editar tu portfolio.</p>
+    <form id="form-login" class="login-form">
+        <label for="correo-admin">Correo electrónico</label>
+        <input id="correo-admin" type="email" autocomplete="username" required>
+        <label for="clave-admin">Contraseña</label>
+        <input id="clave-admin" type="password" autocomplete="current-password" required>
+        <button type="submit" class="boton" id="ingresar" disabled>Iniciar sesión</button>
+    </form>
+    <p id="login-status" role="status" aria-live="polite">Comprobando acceso...</p>
+    <button id="reintentar-salida" class="boton boton-secundario" hidden>Reintentar cierre de sesión</button>
+    <a href="index.html">Volver al portfolio</a>
+</section>
+<section id="panel-admin" hidden>
+<div class="admin-top"><p id="cuenta-admin"></p><button type="button" id="cerrar-sesion" class="boton boton-secundario">Cerrar sesión</button></div>
+<p class="section-label">Administración de contenido</p><h1>Editar mi portfolio</h1>
+<p>Editá tu información y guardá los cambios para que se reflejen en el portfolio público. También podés descargar una copia del contenido.</p>
 <p class="editor-nota">No ingreses contraseñas ni información confidencial: el contenido publicado del portfolio es público.</p>
-<div class="editor-actions"><button type="button" class="boton" id="copiar">Copiar archivo actualizado</button><a class="boton boton-secundario" href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/js/contenido.js" target="_blank" rel="noopener noreferrer">Publicar con GitHub ↗</a><button type="button" class="boton boton-secundario" id="descargar">Descargar archivo</button></div>
+<div class="editor-actions"><button type="button" class="boton" id="guardar-publico">Guardar cambios</button><button type="button" class="boton boton-secundario" id="copiar">Copiar respaldo</button><button type="button" class="boton boton-secundario" id="descargar">Descargar archivo</button></div>
 <p id="editor-status" role="status"></p><form id="editor-form"></form>
 <div class="editor-actions"><button type="button" class="boton boton-secundario" id="restaurar">Descartar cambios del borrador</button></div>
-<section class="editor-instrucciones"><h2>Cómo publicar</h2><p>1. Editá los campos. 2. Copiá el archivo actualizado. 3. Abrí Publicar con GitHub, reemplazá el contenido, revisá el cambio y elegí Commit changes. GitHub solicita iniciar sesión y verifica permisos de escritura. 4. Revisá la publicación en Actions.</p><p>El panel de administración original se conserva para ejecutar localmente; los datos de CV y traducciones tienen archivos propios.</p><a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/actions" target="_blank" rel="noopener noreferrer">Ver publicaciones</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/js/idioma.js" target="_blank" rel="noopener noreferrer">Editar traducciones y formación</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/cv.html" target="_blank" rel="noopener noreferrer">Editar CV ES</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/cv-en.html" target="_blank" rel="noopener noreferrer">Editar CV EN</a></section>
-</main><script src="js/contenido.js"></script><script src="js/editor.js"></script></body></html>
+<section class="editor-instrucciones"><h2>Otros archivos</h2><p>Los CV y las traducciones detalladas se conservan en GitHub. Los cambios del panel se guardan en Firebase y no modifican esos archivos.</p><a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/js/idioma.js" target="_blank" rel="noopener noreferrer">Editar traducciones y formación</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/cv.html" target="_blank" rel="noopener noreferrer">Editar CV ES</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/cv-en.html" target="_blank" rel="noopener noreferrer">Editar CV EN</a></section>
+</section></main><script src="js/contenido.js"></script><script type="module" src="js/admin-login.mjs"></script></body></html>

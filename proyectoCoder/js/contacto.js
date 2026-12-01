@@ -1,7 +1,7 @@
 const formulario = document.getElementById("contact-form");
 const enviar = document.getElementById("contact-submit");
 const estadoContacto = document.getElementById("contact-status");
-const endpoint = datosPorDefecto.contactoEndpoint || "";
+const endpoint = datos.contactoEndpoint || "";
 const endpointValido = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
 function mensajeContacto(es, en) { estadoContacto.textContent = ingles ? en : es; }
 if (endpointValido) {

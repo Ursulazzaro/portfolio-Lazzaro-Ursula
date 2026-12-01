@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esAdmin() {
+      return request.auth != null && request.auth.uid == "REEMPLAZAR_UID_ADMIN";
+    }
+    function contenidoValido() {
+      let d = request.resource.data;
+      let c = d.contenido;
+      return d.keys().hasOnly(['contenido', 'actualizado'])
+        && d.actualizado == request.time
+        && c is map
+        && c.keys().hasAll(['nombre','titulo','frase','fotoPerfil','sobreMi','email','github','linkedin','experiencia','proyectos','tecnologias','contactoEndpoint'])
+        && c.keys().hasOnly(['nombre','titulo','frase','fotoPerfil','sobreMi','email','github','linkedin','experiencia','proyectos','tecnologias','contactoEndpoint'])
+        && c.nombre is string && c.titulo is string && c.frase is string
+        && c.fotoPerfil is string && c.sobreMi is string && c.email is string
+        && c.github is string && c.linkedin is string && c.contactoEndpoint is string
+        && c.experiencia is list && c.experiencia.size() <= 50
+        && c.proyectos is list && c.proyectos.size() <= 100
+        && c.tecnologias is list && c.tecnologias.size() <= 150;
+    }
+    match /portfolio/publico {
+      allow get: if true;
+      allow create, update: if esAdmin() && contenidoValido();
+      allow list, delete: if false;
+    }
+  }
+}
