@@ -66,7 +66,7 @@ function elemento(etiqueta, clase, contenido) {
 }
 
 function imagenLocal(valor) {
-    return typeof valor === "string" && /^img\/[\w.-]+$/.test(valor) ? valor : "";
+    return typeof valor === "string" && (/^img\/[\w.-]+$/.test(valor) || (valor.length <= 120000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(valor))) ? valor : "";
 }
 
 const nombreHero=document.getElementById("nombre-hero");
@@ -111,6 +111,9 @@ function tarjeta(item, proyecto) {
         card.append(wrapper);
     }
     const body = elemento("div", "card-body");
+    if(imagen && !proyecto) {
+        const logo=elemento("img","experiencia-imagen");logo.src=imagen;logo.alt="";logo.loading="lazy";logo.addEventListener("error",()=>logo.remove(),{once:true});body.append(logo);
+    }
     body.append(elemento("span", "card-badge", item.categoria));
     const top = elemento("div", "card-top");
     top.append(elemento("h3", "", item.titulo), elemento("span", "", item.fecha));

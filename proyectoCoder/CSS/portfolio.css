@@ -301,3 +301,5 @@ main { width: min(1100px, calc(100% - 48px)); margin: auto; }
 .card,.grupo-tecnologias { background:linear-gradient(145deg,#1b1423,#141119);transition:border-color .22s,box-shadow .22s; }
 .card:hover,.grupo-tecnologias:hover { border-color:#684088;box-shadow:0 8px 28px rgba(106,0,255,.09); }
 @media(max-width:600px){.hero{min-height:100svh;padding:104px 18px 60px;}.hero .hero-content h1{font-size:clamp(2.6rem,12vw,4.5rem);}}
+
+.experiencia-imagen { width:72px;height:56px;object-fit:contain;margin-bottom:12px;border-radius:7px; }

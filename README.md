@@ -95,3 +95,7 @@ Sin configuración, la administración permanece bloqueada y el sitio utiliza lo
 - Perfil de GitHub personalizado
 
 El archivo de prototipado se conserva como parte del trabajo original.
+
+### Imágenes desde el panel
+
+Los campos de foto e imagen permiten seleccionar JPG, PNG o WEBP de hasta 15 MB, previsualizar, reemplazar o quitar la imagen. El navegador reduce la resolución y comprime antes de guardar. Se conservan las rutas locales existentes. Las nuevas imágenes se guardan como datos raster codificados dentro del documento público de Firestore, con un límite de 120 000 caracteres por imagen y 850 000 bytes de contenido serializado total. No requiere Firebase Storage ni modificar las reglas actuales. Es una solución acotada para un portfolio pequeño, no un almacén de imágenes originales.

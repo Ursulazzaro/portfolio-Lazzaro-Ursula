@@ -26,3 +26,16 @@
 .editor button:disabled { opacity:.5;cursor:not-allowed; }
 @media(max-width:800px){.admin-layout{grid-template-columns:1fr;}.admin-menu{position:static;display:flex;flex-wrap:wrap;}.admin-resumen{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.editor-fields{grid-template-columns:1fr;}.admin-menu button{font-size:.78rem;padding:7px;}}
+
+/* Adjuntos de imagen */
+.editor-imagen { display:grid; gap:10px; min-width:0; padding:16px; border:1px dashed #684088; border-radius:12px; background:#15111b; }
+.editor-imagen label { margin:0; }
+.editor-imagen input[type="file"] { font-size:.86rem; cursor:pointer; }
+.editor-imagen input::file-selector-button { border:1px solid #684088; background:#2b1b3b; color:var(--rosa); padding:8px 12px; margin-right:10px; border-radius:7px; font:inherit; cursor:pointer; }
+.editor-imagen img { width:100%; max-height:220px; object-fit:contain; border-radius:8px; background:#100d15; }
+.editor-imagen .imagen-vacia { padding:18px; text-align:center; color:var(--gris); border:1px dashed var(--line); border-radius:8px; font-size:.85rem; }
+.editor-imagen .imagen-ayuda { font-size:.8rem; overflow-wrap:anywhere; }
+.editor-imagen .boton { justify-self:start; }
+.editor-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.editor-fields > * { min-width:0; }
+@media(max-width:520px){.editor-fields{grid-template-columns:1fr;}}
