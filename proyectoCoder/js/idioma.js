@@ -1,6 +1,7 @@
 const ingles = new URLSearchParams(location.search).get("lang") === "en";
 
 const etiquetas = {
+    "Administración": "Administration", "Enviame un mensaje": "Send me a message", "Nombre": "Name", "Correo electrónico": "Email", "Motivo": "Subject", "Mensaje": "Message", "Enviar mensaje": "Send message", "Al enviar, tu mensaje se procesa mediante Formspree.": "Your message is processed by Formspree.",
     "Algunos de los sistemas en los que trabajé durante la carrera y mis proyectos personales.": "Selected systems I worked on during my studies and personal projects.",
     "Currículum": "Resume", "Mi perfil profesional": "My professional profile", "Consultá mi experiencia, formación y proyectos en una versión preparada para guardar como PDF.": "View my experience, education and projects in a version ready to save as PDF.",
     "Ursula Lazzaro · HTML, CSS y JavaScript.": "Ursula Lazzaro · HTML, CSS and JavaScript.", "Volver arriba ↑": "Back to top ↑",
@@ -30,8 +31,6 @@ function traducir(texto) {
 const experienciaEn = {
     1: "Data analysis, anomaly detection, automation, eDiscovery and support for corporate investigations.",
     4: "Bank reconciliation, transaction classification and financial process automation.",
-    2: "Administration, sales and inventory management.",
-    3: "Customer service, inventory administration and sales."
 };
 
 const proyectosEn = {
@@ -93,7 +92,7 @@ function aplicarIdioma() {
     document.querySelector(".marca").setAttribute("aria-label", "Ursula Lazzaro · Home");
     document.getElementById("cv-link").href = "cv-en.html";
     document.querySelector(".barra-nav").setAttribute("aria-label", "Main navigation");
-    for (const nodo of document.querySelectorAll("nav a, .hero-saludo, .hero-acciones a, .salto-contenido, main h2, .section-intro, .contact-info > p, .contact-aside > p, .contact-aside > h3, .contact-aside > a, .footer p, .volver-arriba")) {
+    for (const nodo of document.querySelectorAll("nav a, .hero-saludo, .hero-acciones a, .salto-contenido, main h2, .contact-form label, .contact-form button, .contact-privacy, .footer-links a, .section-intro, .contact-info > p, .contact-aside > p, .contact-aside > h3, .contact-aside > a, .footer p, .volver-arriba")) {
         for (const hijo of nodo.childNodes) {
             if (hijo.nodeType === Node.TEXT_NODE) {
                 const valor = hijo.textContent.trim();

@@ -106,7 +106,7 @@ function tarjeta(item, proyecto) {
 }
 
 for (const [id, items, proyecto] of [["experiencia-lista", [...datos.experiencia].sort((a,b) => {
-    const orden = [1,4,3,2];
+    const orden = [1,4];
     const prioridad = id => orden.includes(id) ? orden.indexOf(id) : orden.length;
     return prioridad(a.id) - prioridad(b.id);
 }), false], ["proyectos-lista", datos.proyectos, true]]) {

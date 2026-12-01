@@ -129,3 +129,15 @@ main { width: min(1100px, calc(100% - 48px)); margin: auto; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Formulario de contacto */
+.contact-form { display: grid; gap: 8px; margin-top: 16px; }
+.contact-form label { color: var(--gris); font-size: .85rem; font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; min-width: 0; padding: 10px 12px; color: var(--texto); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; font: inherit; }
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--violeta); outline-offset: 1px; }
+.contact-form button { cursor: pointer; margin-top: 5px; }
+.contact-form button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.contact-privacy, #contact-status { font-size: .79rem; color: var(--gris); }
+.contact-trap { position: absolute; left: -9999px; width: 1px !important; height: 1px; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }

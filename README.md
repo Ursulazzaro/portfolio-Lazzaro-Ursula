@@ -11,7 +11,8 @@ Soy estudiante avanzada de Ingeniería en Sistemas de la Información en la UTN 
 - Presentación, experiencia en formato de línea de tiempo, formación y proyectos con detalles desplegables.
 - Navegación en español e inglés, con selector de idioma.
 - CV público resumido en ambos idiomas, descargable como HTML y preparado para imprimir o guardar como PDF.
-- Contacto directo por correo y LinkedIn.
+- Formulario de contacto preparado para Formspree, correo y LinkedIn.
+- Editor visual de contenido con publicación autenticada mediante GitHub.
 
 ## Tecnologías
 
@@ -34,13 +35,18 @@ Abrir http://localhost:8000. También se puede usar un servidor estático desde 
 ```text
 proyectoCoder/
 ├── index.html
+├── administracion.html
 ├── cv.html
 ├── cv-en.html
 ├── CSS/
 │   ├── portfolio.css   # sitio público
+│   ├── editor.css      # editor de contenido
 │   └── style.css       # demo de administración
 ├── img/
 ├── js/
+│   ├── contenido.js
+│   ├── contacto.js
+│   ├── editor.js
 │   ├── data.js
 │   ├── main.js
 │   ├── idioma.js
@@ -54,7 +60,7 @@ scripts/build_public_site.py
 Prototipado.pdf
 ```
 
-Los datos del perfil están en `js/data.js`; `main.js` se encarga de mostrarlos y `idioma.js` de las traducciones. Los archivos de administración pertenecen a una demo local y no se incluyen en la publicación.
+Los datos públicos del perfil están en `js/contenido.js`; `data.js` contiene la lógica de la demo local. `main.js` se encarga de mostrarlos y `idioma.js` de las traducciones. Los archivos de administración pertenecen a una demo local y no se incluyen en la publicación.
 
 ## Versión pública
 
@@ -63,11 +69,11 @@ python scripts/build_public_site.py
 python -m http.server 8000 --directory _site
 ```
 
-El script prepara una copia de solo lectura en `_site` sin las páginas de administración ni sus credenciales. Para la primera publicación, entrar en Settings → Pages y elegir GitHub Actions como origen. En Actions, ejecutar `Publish public portfolio` desde la rama `master`. Una vez habilitado Pages, los cambios en el código fuente disparan el workflow `Publish public portfolio`.
+El script prepara el sitio público en `_site` sin el panel de autenticación local ni sus credenciales. Incluye un editor de borradores que permite copiar o descargar `contenido.js` y publicar a través del editor autenticado de GitHub. Para la primera publicación, entrar en Settings → Pages y elegir GitHub Actions como origen. En Actions, ejecutar `Publish public portfolio` desde la rama `master`. Una vez habilitado Pages, los cambios en el código fuente disparan el workflow `Publish public portfolio`.
 
-Para probar la demo local, se pueden usar las credenciales de ejemplo definidas en `js/data.js`. No son credenciales reales.
+La demo original se abre en `http://localhost:8000/pages/admin-login.html`. Para probar la demo local, se pueden usar las credenciales de ejemplo definidas en `js/data.js`. No son credenciales reales.
 
-La demo local usa almacenamiento del navegador: no tiene autenticación de servidor ni modifica la página pública. No debe utilizarse para guardar datos sensibles. El contacto público se realiza por correo o LinkedIn; no hay un servicio de envío de formularios configurado.
+La demo local usa almacenamiento del navegador: no tiene autenticación de servidor ni modifica la página pública. No debe utilizarse para guardar datos sensibles. El contacto por correo y LinkedIn está disponible. Para habilitar el formulario, crear una cuenta en Formspree, verificar el correo y guardar el endpoint `https://formspree.io/f/ID` en `contactoEndpoint` de `js/contenido.js`. El formulario no simula envíos si no hay endpoint.
 
 ## Proyectos
 

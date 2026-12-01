@@ -28,7 +28,7 @@
             <a href="#tecnologias">Tecnologías</a>
             <a href="#formacion">Formación</a>
             <a href="#contacto">Contacto</a>
-            <a href="pages/admin-login.html">Admin</a>
+            <a href="administracion.html">Administración</a>
         </nav>
         <a class="selector-idioma" id="idioma" href="?lang=en" lang="en" aria-label="View in English">EN</a>
     </div>
@@ -121,10 +121,22 @@
                 </div>
 
                 <div class="contact-aside">
-                    <p class="section-label">Currículum</p>
-                    <h3>Mi perfil profesional</h3>
-                    <p>Consultá mi experiencia, formación y proyectos en una versión preparada para guardar como PDF.</p>
-                    <a class="boton boton-secundario" id="cv-contacto" href="cv.html">Ver CV</a>
+                    <h3>Enviame un mensaje</h3>
+                    <form id="contact-form" method="post" class="contact-form">
+                        <label for="contact-name">Nombre</label>
+                        <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+                        <label for="contact-email">Correo electrónico</label>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        <label for="contact-subject">Motivo</label>
+                        <input id="contact-subject" name="subject" maxlength="150" required>
+                        <label for="contact-message">Mensaje</label>
+                        <textarea id="contact-message" name="message" rows="5" maxlength="3000" required></textarea>
+                        <input name="_gotcha" class="contact-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <p class="contact-privacy">Al enviar, tu mensaje se procesa mediante Formspree.</p>
+                        <button class="boton" type="submit" id="contact-submit" disabled>Enviar mensaje</button>
+                        <p id="contact-status" role="status" aria-live="polite">Envío automático pendiente de configuración. Mientras tanto, podés usar el correo de esta página.</p>
+                    </form>
+                    <noscript><p>Para enviar mensajes desde el formulario se necesita JavaScript.</p></noscript>
                 </div>
             </div>
         </section>
@@ -133,11 +145,13 @@
 
     <footer class="footer">
         <p>Ursula Lazzaro · HTML, CSS y JavaScript.</p>
-        <a href="#inicio" class="volver-arriba">Volver arriba ↑</a>
+        <div class="footer-links"><a id="cv-contacto" href="cv.html">Ver CV</a><a href="#inicio" class="volver-arriba">Volver arriba ↑</a></div>
     </footer>
 
+    <script src="js/contenido.js"></script>
     <script src="js/data.js"></script>
     <script src="js/idioma.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/contacto.js"></script>
 </body>
 </html>
