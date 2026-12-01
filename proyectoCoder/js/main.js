@@ -69,6 +69,10 @@ function imagenLocal(valor) {
     return typeof valor === "string" && /^img\/[\w.-]+$/.test(valor) ? valor : "";
 }
 
+const nombreHero=document.getElementById("nombre-hero");
+const partesNombre=(datos.nombre||"Ursula Lazzaro").trim().split(/\s+/);
+const apellido=partesNombre.pop();
+nombreHero.replaceChildren(document.createTextNode(partesNombre.join(" ")+" "),elemento("span","",apellido));
 texto("titulo", datos.titulo);
 texto("frase", datos.frase);
 texto("sobreMi", datos.sobreMi);
@@ -111,9 +115,9 @@ function tarjeta(item, proyecto) {
     const top = elemento("div", "card-top");
     top.append(elemento("h3", "", item.titulo), elemento("span", "", item.fecha));
     body.append(top, elemento("p", "", item.descripcion));
-    if (proyecto && detalles[item.id]) {
+    if (proyecto && (item.detalle || item.detalleEn || detalles[item.id])) {
         const detalle = elemento("details", "detalle-proyecto");
-        detalle.append(elemento("summary", "", traducir("Detalles del proyecto")), elemento("p", "", detalles[item.id][ingles ? "en" : "es"]));
+        detalle.append(elemento("summary", "", traducir("Detalles del proyecto")), elemento("p", "", (ingles ? item.detalleEn || item.detalle : item.detalle) || detalles[item.id]?.[ingles ? "en" : "es"] || ""));
         body.append(detalle);
     }
     const url = enlaceSeguro(item.link);
@@ -129,11 +133,7 @@ function tarjeta(item, proyecto) {
     return card;
 }
 
-for (const [id, items, proyecto] of [["experiencia-lista", [...datos.experiencia].sort((a,b) => {
-    const orden = [1,4];
-    const prioridad = id => orden.includes(id) ? orden.indexOf(id) : orden.length;
-    return prioridad(a.id) - prioridad(b.id);
-}), false], ["proyectos-lista", datos.proyectos, true]]) {
+for (const [id, items, proyecto] of [["experiencia-lista", datos.experiencia, false], ["proyectos-lista", datos.proyectos, true]]) {
     const lista = document.getElementById(id);
     lista.replaceChildren(...items.map(item => tarjeta(item, proyecto)));
 }
@@ -162,9 +162,9 @@ for (const [categoria, items] of grupos) {
 }
 
 const listaFormacion = document.getElementById("formacion-lista");
-for (const item of formacion) {
+for (const item of (datos.formacion || formacion)) {
     const card = elemento("article", "card formacion-card");
-    card.append(elemento("h3", "", item.titulo), elemento("p", "", ingles ? item.en : item.descripcion));
+    card.append(elemento("h3", "", item.titulo), elemento("p", "", ingles ? item.en || item.descripcion : item.descripcion));
     listaFormacion.append(card);
 }
 

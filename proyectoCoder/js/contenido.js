@@ -1,5 +1,5 @@
 const datosPorDefecto = {
-    "nombre": "Ursula Martina Lazzaro",
+    "nombre": "Ursula Lazzaro",
     "titulo": "Forensics & Integrity Services | Estudiante de Ingeniería en Sistemas",
     "frase": "Analizando bugs, creando soluciones.",
     "fotoPerfil": "img/foto-ursula.jpg",
@@ -15,7 +15,8 @@ const datosPorDefecto = {
             "descripcion": "Análisis de datos, detección de anomalías, automatización, eDiscovery y apoyo a investigaciones corporativas.",
             "imagen": "img/ey.png",
             "link": "https://www.ey.com/",
-            "categoria": "Forensics & Integrity Services"
+            "categoria": "Forensics & Integrity Services",
+            "descripcionEn": "Data analysis, anomaly detection, automation, eDiscovery and support for corporate investigations."
         },
         {
             "id": 4,
@@ -24,7 +25,8 @@ const datosPorDefecto = {
             "descripcion": "Conciliaciones bancarias, clasificación de movimientos y automatización de procesos financieros.",
             "imagen": "",
             "link": "",
-            "categoria": "FinOps"
+            "categoria": "FinOps",
+            "descripcionEn": "Bank reconciliation, transaction classification and financial process automation."
         }
     ],
     "proyectos": [
@@ -35,7 +37,10 @@ const datosPorDefecto = {
             "descripcion": "Sistema de gestión académica. Trabajé en el frontend, especialmente en los flujos de inscripción, gestión de legajos, filtros y pruebas.",
             "imagen": "",
             "link": "https://github.com/Ursulazzaro/postgrados_frlp",
-            "categoria": "React · TypeScript · FastAPI · PostgreSQL"
+            "categoria": "React · TypeScript · FastAPI · PostgreSQL",
+            "descripcionEn": "Academic management system. I worked on frontend enrollment workflows, records, filters and testing.",
+            "detalle": "Mi trabajo se centró en el frontend: inscripción, revisión de documentación, gestión de legajos, filtros, componentes compartidos y pruebas de interfaz.",
+            "detalleEn": "My frontend work focused on enrollment, document review, academic records, filters, shared components and interface tests."
         },
         {
             "id": 4,
@@ -44,7 +49,10 @@ const datosPorDefecto = {
             "descripcion": "Proyecto académico orientado a organizar recorridos de aprendizaje, cursos y aportes de usuarios.",
             "imagen": "",
             "link": "https://github.com/Ursulazzaro/LearnPath",
-            "categoria": "React · FastAPI · PostgreSQL"
+            "categoria": "React · FastAPI · PostgreSQL",
+            "descripcionEn": "Academic project for organizing learning paths, courses and user contributions.",
+            "detalle": "El proyecto organiza cursos y recorridos de aprendizaje. Participé en el trabajo incremental del frontend y backend y en la documentación técnica.",
+            "detalleEn": "The project organizes courses and learning paths. I contributed to incremental frontend and backend work and technical documentation."
         },
         {
             "id": 1,
@@ -53,7 +61,10 @@ const datosPorDefecto = {
             "descripcion": "Sistema de reservas de pádel con gestión de turnos, usuarios y canchas.",
             "imagen": "img/proyecto-padel.png",
             "link": "https://github.com/Ursulazzaro/Proyecto-los-ciruelos",
-            "categoria": "Angular · Spring Boot · MySQL"
+            "categoria": "Angular · Spring Boot · MySQL",
+            "descripcionEn": "Padel reservation system with time slots, users and court management.",
+            "detalle": "El sistema modela reservas, disponibilidad de canchas, clases y reglas de negocio para turnos y señas.",
+            "detalleEn": "The system models reservations, court availability, lessons and business rules for time slots and deposits."
         },
         {
             "id": 2,
@@ -62,7 +73,10 @@ const datosPorDefecto = {
             "descripcion": "Portfolio personal responsive con JavaScript puro. Incluye una demo local de administración y una versión pública de solo lectura.",
             "imagen": "img/proyecto-portfolio.png",
             "link": "https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula",
-            "categoria": "HTML · CSS · JavaScript"
+            "categoria": "HTML · CSS · JavaScript",
+            "descripcionEn": "Responsive bilingual website with private administration and GitHub Pages hosting.",
+            "detalle": "Sitio web con datos editables, autenticación mediante Firebase y alojamiento en GitHub Pages.",
+            "detalleEn": "Website with editable content, Firebase authentication and GitHub Pages hosting."
         },
         {
             "id": 5,
@@ -71,7 +85,10 @@ const datosPorDefecto = {
             "descripcion": "Perfil personalizado con temas claro y oscuro, gráficos SVG y estadísticas de actividad automatizadas.",
             "imagen": "",
             "link": "https://github.com/Ursulazzaro/Ursulazzaro",
-            "categoria": "Markdown · SVG · Python · GitHub Actions"
+            "categoria": "Markdown · SVG · Python · GitHub Actions",
+            "descripcionEn": "Custom GitHub profile with light and dark themes, automated SVG graphics and contribution activity.",
+            "detalle": "El perfil utiliza Markdown y SVG, con un workflow de GitHub Actions que actualiza los gráficos a partir de datos de GitHub.",
+            "detalleEn": "The profile uses Markdown and SVG, with a GitHub Actions workflow that refreshes graphics using GitHub data."
         }
     ],
     "tecnologias": [
@@ -184,5 +201,22 @@ const datosPorDefecto = {
             "categoria": "Desarrollo web"
         }
     ],
-    "contactoEndpoint": ""
+    "contactoEndpoint": "",
+    "tituloEn": "Forensics & Integrity Services | Information Systems Engineering Student",
+    "fraseEn": "Analyzing bugs, building solutions.",
+    "sobreMiEn": "I study Information Systems Engineering at UTN FRLP and work in Forensics & Integrity Services. I enjoy understanding how things work, analyzing data and building useful solutions. Here I share projects I have worked on during my studies.",
+    "formacion": [
+        {
+            "id": 1,
+            "titulo": "UTN FRLP",
+            "descripcion": "Ingeniería en Sistemas de la Información · Desde 2021, en curso",
+            "en": "Information Systems Engineering · Since 2021, in progress"
+        },
+        {
+            "id": 2,
+            "titulo": "Fundación Forge",
+            "descripcion": "Formación en QA Testing y Big Data",
+            "en": "Training in QA Testing and Big Data"
+        }
+    ]
 };

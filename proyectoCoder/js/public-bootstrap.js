@@ -1,4 +1,4 @@
-import { configurado, leerContenido } from "./firebase-service.mjs";
+import { configurado, leerContenido } from "./firebase-service.js";
 
 function cargarScript(ruta) {
     return new Promise((resolve, reject) => {
@@ -13,7 +13,7 @@ function cargarScript(ruta) {
 if (configurado()) {
     try {
         // Si Firebase no responde, se conserva la versión estática del portfolio.
-        const contenido = await Promise.race([leerContenido(), new Promise(resolve => setTimeout(() => resolve(null), 2500))]);
+        const contenido = await Promise.race([leerContenido(), new Promise(resolve => setTimeout(() => resolve(null), 5000))]);
         if (contenido && Array.isArray(contenido.experiencia) && Array.isArray(contenido.proyectos) && Array.isArray(contenido.tecnologias)) {
             window.portfolioData = contenido;
         }
@@ -21,5 +21,4 @@ if (configurado()) {
         console.warn("No se pudo cargar el contenido remoto.", error);
     }
 }
-await cargarScript("js/main.js");
-await cargarScript("js/contacto.js");
+

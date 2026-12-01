@@ -70,11 +70,11 @@ function datosSegunIdioma(datos) {
     if (!ingles) return datos;
     return {
         ...datos,
-        titulo: "Forensics & Integrity Services | Information Systems Engineering Student",
-        frase: "Analyzing bugs, building solutions.",
-        sobreMi: "I study Information Systems Engineering at UTN FRLP and work in Forensics & Integrity Services. I enjoy understanding how things work, analyzing data and building useful solutions. Here I share projects I have worked on during my studies.",
-        experiencia: datos.experiencia.map(item => ({ ...item, titulo: traducir(item.titulo), fecha: traducir(item.fecha), categoria: traducir(item.categoria), descripcion: experienciaEn[item.id] || item.descripcion })),
-        proyectos: datos.proyectos.map(item => ({ ...item, titulo: traducir(item.titulo), fecha: traducir(item.fecha), descripcion: proyectosEn[item.id] || item.descripcion })),
+        titulo: datos.tituloEn || datos.titulo,
+        frase: datos.fraseEn || datos.frase,
+        sobreMi: datos.sobreMiEn || datos.sobreMi,
+        experiencia: datos.experiencia.map(item => ({ ...item, titulo: traducir(item.titulo), fecha: traducir(item.fecha), categoria: traducir(item.categoria), descripcion: item.descripcionEn || experienciaEn[item.id] || item.descripcion })),
+        proyectos: datos.proyectos.map(item => ({ ...item, titulo: traducir(item.titulo), fecha: traducir(item.fecha), descripcion: item.descripcionEn || proyectosEn[item.id] || item.descripcion })),
         tecnologias: datos.tecnologias.map(item => ({ ...item, categoria: traducir(item.categoria) }))
     };
 }

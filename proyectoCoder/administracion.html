@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administración | Portfolio</title><link rel="stylesheet" href="CSS/portfolio.css"><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="CSS/editor.css"></head>
-<body><header class="site-nav"><a class="marca" href="index.html">UL<span>.</span></a><a href="index.html">Volver al portfolio</a></header>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Login | Portfolio</title><link rel="stylesheet" href="CSS/portfolio.css"><link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="CSS/editor.css"></head>
+<body class="admin-body"><header class="site-nav"><a class="marca" href="index.html">UL<span>.</span></a><a href="index.html">Volver al portfolio</a></header>
 <main class="editor">
 <section id="login-admin" class="login-admin">
     <p class="section-label">Acceso privado</p>
-    <h1>Administración</h1>
+    <div class="login-emblema">UL<span>.</span></div><h1>Iniciar sesión</h1>
     <p>Ingresá con tu cuenta para editar tu portfolio.</p>
     <form id="form-login" class="login-form">
         <label for="correo-admin">Correo electrónico</label>
         <input id="correo-admin" type="email" autocomplete="username" required>
         <label for="clave-admin">Contraseña</label>
-        <input id="clave-admin" type="password" autocomplete="current-password" required>
-        <button type="submit" class="boton" id="ingresar" disabled>Iniciar sesión</button>
+        <div class="clave-wrap"><input id="clave-admin" type="password" autocomplete="current-password" required><button type="button" id="ver-clave" aria-pressed="false">Ver</button></div>
+        <button type="submit" class="boton" id="ingresar">Iniciar sesión</button>
     </form>
-    <p id="login-status" role="status" aria-live="polite">Comprobando acceso...</p>
-    <button id="reintentar-salida" class="boton boton-secundario" hidden>Reintentar cierre de sesión</button>
+    <p id="login-status" role="status" aria-live="polite">Ingresá con tu cuenta autorizada.</p>
+    <button type="button" id="reintentar-login" class="boton boton-secundario" hidden>Reintentar conexión</button><button type="button" id="recuperar-clave" class="link-button">Olvidé mi contraseña</button><button id="reintentar-salida" class="boton boton-secundario" hidden>Reintentar cierre de sesión</button>
     <a href="index.html">Volver al portfolio</a>
 </section>
 <section id="panel-admin" hidden>
 <div class="admin-top"><p id="cuenta-admin"></p><button type="button" id="cerrar-sesion" class="boton boton-secundario">Cerrar sesión</button></div>
-<p class="section-label">Administración de contenido</p><h1>Editar mi portfolio</h1>
+<p class="section-label">Panel privado</p><h1>Mi portfolio</h1><div class="conexion-admin"><p id="db-status" role="status">Comprobando base de datos…</p><button type="button" id="reintentar-db" class="link-button" hidden>Reintentar conexión</button></div><div class="admin-resumen"><div>Experiencias<strong id="total-experiencia">—</strong></div><div>Proyectos<strong id="total-proyectos">—</strong></div><div>Tecnologías<strong id="total-tecnologias">—</strong></div><div>Formación<strong id="total-formacion">—</strong></div></div>
 <p>Editá tu información y guardá los cambios para que se reflejen en el portfolio público. También podés descargar una copia del contenido.</p>
 <p class="editor-nota">No ingreses contraseñas ni información confidencial: el contenido publicado del portfolio es público.</p>
-<div class="editor-actions"><button type="button" class="boton" id="guardar-publico">Guardar cambios</button><button type="button" class="boton boton-secundario" id="copiar">Copiar respaldo</button><button type="button" class="boton boton-secundario" id="descargar">Descargar archivo</button></div>
-<p id="editor-status" role="status"></p><form id="editor-form"></form>
+<div class="editor-actions"><button type="button" class="boton" id="guardar-publico" disabled>Guardar cambios</button><button type="button" class="boton boton-secundario" id="copiar">Copiar respaldo</button><button type="button" class="boton boton-secundario" id="descargar">Descargar archivo</button></div>
+<p id="editor-status" role="status" aria-live="polite"></p><div class="admin-layout"><aside class="admin-menu" aria-label="Secciones"><button type="button" data-seccion="perfil" aria-pressed="true">Perfil personal</button><button type="button" data-seccion="experiencia" aria-pressed="false">Experiencia</button><button type="button" data-seccion="proyectos" aria-pressed="false">Proyectos</button><button type="button" data-seccion="tecnologias" aria-pressed="false">Tecnologías</button><button type="button" data-seccion="formacion" aria-pressed="false">Formación</button><button type="button" data-seccion="contacto" aria-pressed="false">Contacto</button></aside><form id="editor-form"></form></div>
 <div class="editor-actions"><button type="button" class="boton boton-secundario" id="restaurar">Descartar cambios del borrador</button></div>
 <section class="editor-instrucciones"><h2>Otros archivos</h2><p>Los CV y las traducciones detalladas se conservan en GitHub. Los cambios del panel se guardan en Firebase y no modifican esos archivos.</p><a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/js/idioma.js" target="_blank" rel="noopener noreferrer">Editar traducciones y formación</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/cv.html" target="_blank" rel="noopener noreferrer">Editar CV ES</a> · <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula/edit/master/proyectoCoder/cv-en.html" target="_blank" rel="noopener noreferrer">Editar CV EN</a></section>
-</section></main><script src="js/contenido.js"></script><script type="module" src="js/admin-login.mjs"></script></body></html>
+</section></main><script src="js/contenido.js"></script><script src="js/admin-loader.js"></script></body></html>

@@ -282,3 +282,24 @@ main { width: min(1100px, calc(100% - 48px)); margin: auto; }
     .site-nav-publica .barra-nav a { transition: none; }
     .site-nav-publica .barra-nav a:hover { transform: none; }
 }
+
+/* Recuperar la ilustración como fondo del inicio, sin oscurecerla en exceso. */
+.hero {
+    min-height: max(640px, calc(100svh - 65px));
+    display: grid; grid-template-columns: minmax(0,1fr); place-items: center;
+    text-align:center; position:relative; isolation:isolate;
+    padding: clamp(65px,9vw,120px) 24px;
+    background-color:#0d0d0d;
+    background-image: linear-gradient(180deg,rgba(13,13,13,.08) 0%,rgba(13,13,13,.13) 65%,rgba(13,13,13,.55) 90%,#0d0d0d 100%),url("../img/Fondo-original.webp"),url("../img/Fondo.png");
+    background-position:center,center 53%,center 53%;
+    background-size:cover; background-repeat:no-repeat;
+}
+.hero-content { width:min(100%,1000px); position:relative; z-index:1; }
+.hero-content::before { content:"";position:absolute;inset:-25px -18px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,rgba(8,6,12,.46),rgba(8,6,12,.12) 56%,transparent 77%); }
+.hero .hero-titulo { margin:auto; }
+.hero .hero-acciones,.hero .social-buttons { justify-content:center; }
+.hero .hero-content h1 { font-size:clamp(3rem,8.1vw,7rem);max-width:none; }
+.seccion h2::after,.contact-info h2::after { content:"";display:block;width:46px;height:3px;margin-top:12px;border-radius:3px;background:var(--gradient); }
+.card,.grupo-tecnologias { background:linear-gradient(145deg,#1b1423,#141119);transition:border-color .22s,box-shadow .22s; }
+.card:hover,.grupo-tecnologias:hover { border-color:#684088;box-shadow:0 8px 28px rgba(106,0,255,.09); }
+@media(max-width:600px){.hero{min-height:78svh;padding:60px 18px;background-position:center,center,center;}.hero .hero-content h1{font-size:clamp(2.6rem,12vw,4.5rem);}}

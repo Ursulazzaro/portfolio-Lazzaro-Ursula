@@ -11,13 +11,17 @@ service cloud.firestore {
         && d.actualizado == request.time
         && c is map
         && c.keys().hasAll(['nombre','titulo','frase','fotoPerfil','sobreMi','email','github','linkedin','experiencia','proyectos','tecnologias','contactoEndpoint'])
-        && c.keys().hasOnly(['nombre','titulo','frase','fotoPerfil','sobreMi','email','github','linkedin','experiencia','proyectos','tecnologias','contactoEndpoint'])
+        && c.keys().hasOnly(['nombre','titulo','frase','fotoPerfil','sobreMi','email','github','linkedin','experiencia','proyectos','tecnologias','contactoEndpoint','tituloEn','fraseEn','sobreMiEn','formacion'])
         && c.nombre is string && c.titulo is string && c.frase is string
         && c.fotoPerfil is string && c.sobreMi is string && c.email is string
         && c.github is string && c.linkedin is string && c.contactoEndpoint is string
         && c.experiencia is list && c.experiencia.size() <= 50
         && c.proyectos is list && c.proyectos.size() <= 100
-        && c.tecnologias is list && c.tecnologias.size() <= 150;
+        && c.tecnologias is list && c.tecnologias.size() <= 150
+        && (!('tituloEn' in c) || c.tituloEn is string)
+        && (!('fraseEn' in c) || c.fraseEn is string)
+        && (!('sobreMiEn' in c) || c.sobreMiEn is string)
+        && (!('formacion' in c) || (c.formacion is list && c.formacion.size() <= 100));
     }
     match /portfolio/publico {
       allow get: if true;
