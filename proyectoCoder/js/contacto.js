@@ -3,8 +3,9 @@ const enviar = document.getElementById("contact-submit");
 const estadoContacto = document.getElementById("contact-status");
 const privacidad = formulario.querySelector(".contact-privacy");
 // Los documentos publicados antes de configurar Formspree pueden tener el campo vacío.
-const endpoint = datos.contactoEndpoint || datosPorDefecto.contactoEndpoint || "";
-const endpointValido = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
+const esEndpoint = valor => typeof valor === "string" && /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(valor.trim());
+const endpoint = [datos.contactoEndpoint, formulario.getAttribute("action"), "https://formspree.io/f/xeagyqwn"].find(esEndpoint).trim();
+const endpointValido = esEndpoint(endpoint);
 const correo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email||"") ? datos.email : "";
 const local = (es,en) => ingles ? en : es;
 function mensajeContacto(es,en,tipo=""){estadoContacto.textContent=local(es,en);estadoContacto.dataset.state=tipo;}
@@ -12,6 +13,7 @@ for(const [id,es,en] of [["contact-name","Tu nombre","Your name"],["contact-emai
 if(endpointValido){
     formulario.action=endpoint;
     enviar.disabled=false;
+    enviar.textContent=local("Enviar mensaje","Send message");
     privacidad.textContent=local("Tu mensaje se procesa mediante Formspree para poder responderte.","Your message is processed by Formspree so I can reply.");
 }else{
     enviar.disabled=!correo;

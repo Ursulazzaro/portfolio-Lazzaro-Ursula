@@ -1,2 +1,2 @@
 function cargarPublico(ruta){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=ruta;s.onload=resolve;s.onerror=reject;document.body.append(s);});}
-(async()=>{try{await import("./public-bootstrap.js");}catch(e){console.warn("Se utiliza el contenido local.",e);}await cargarPublico("js/main.js?v=adjuntos-1");await cargarPublico("js/contacto.js?v=contacto-5");})().catch(console.error);
+(async()=>{try{await import("./public-bootstrap.js");}catch(e){console.warn("Se utiliza el contenido local.",e);}await cargarPublico("js/main.js?v=adjuntos-1");await cargarPublico("js/contacto.js?v=envio-directo-6");})().catch(console.error);

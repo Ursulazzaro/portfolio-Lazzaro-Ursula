@@ -109,7 +109,7 @@
                 </div>
                 <div class="contact-aside">
                     <h3>Enviame un mensaje</h3>
-                    <form id="contact-form" method="post" class="contact-form">
+                    <form id="contact-form" action="https://formspree.io/f/xeagyqwn" method="post" class="contact-form">
                         <div class="contact-field"><label for="contact-name">Nombre</label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required></div>
                         <div class="contact-field"><label for="contact-email">Correo electrónico</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
                         <div class="contact-field contact-wide"><label for="contact-subject">Motivo</label><input id="contact-subject" name="subject" maxlength="150" required></div>
@@ -117,11 +117,11 @@
                         <input name="_gotcha" class="contact-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <div class="contact-wide contact-bottom">
                             <p class="contact-privacy">Tu mensaje se utilizará para responder a tu consulta.</p>
-                            <button class="boton" type="submit" id="contact-submit" disabled>Enviar mensaje</button>
+                            <button class="boton" type="submit" id="contact-submit">Enviar mensaje</button>
                         </div>
                         <p class="contact-wide" id="contact-status" role="status" aria-live="polite"></p>
                     </form>
-                    <noscript><p>Para utilizar el formulario se necesita JavaScript. También podés usar el correo directo.</p></noscript>
+                    <noscript><p>El formulario también funciona sin JavaScript; al enviarlo se abrirá la confirmación de Formspree.</p></noscript>
                 </div>
             </div>
         </section>
@@ -136,6 +136,6 @@
     <script src="js/contenido.js?v=contacto-5"></script>
     <script src="js/data.js"></script>
     <script src="js/idioma.js?v=contacto-4"></script>
-    <script src="js/public-loader.js?v=contacto-5"></script>
+    <script src="js/public-loader.js?v=envio-directo-6"></script>
 </body>
 </html>
