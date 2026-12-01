@@ -44,7 +44,8 @@ function boton(t,fn){const b=nodo("button",t,"boton boton-secundario");b.type="b
 export function iniciarEditor(inicial,acciones){
 let base=copia(inicial),datos=copia(inicial),seccion="perfil",habilitado=false,guardando=false,procesando=0,generacion=0;
 const form=$("editor-form"),estado=$("editor-status"),guardar=$("guardar-publico"),sucio=()=>JSON.stringify(base)!==JSON.stringify(datos);
-function actualizar(m){for(const k of ["experiencia","proyectos","tecnologias","formacion"])$("total-"+k).textContent=(datos[k]||[]).length;guardar.disabled=!habilitado||guardando||procesando>0||!sucio();$("restaurar").disabled=guardando||!sucio();estado.textContent=m||(procesando?"Preparando imagen…":sucio()?"Cambios sin guardar.":"Sin cambios pendientes.");}
+const guardarDesdeImagen = new Set();
+function actualizar(m){for(const k of ["experiencia","proyectos","tecnologias","formacion"])$("total-"+k).textContent=(datos[k]||[]).length;guardar.disabled=!habilitado||guardando||procesando>0||!sucio();for(const b of guardarDesdeImagen){if(!b.isConnected){guardarDesdeImagen.delete(b);continue;}b.disabled=guardar.disabled;}$("restaurar").disabled=guardando||!sucio();estado.textContent=m||(procesando?"Preparando imagen…":!habilitado?"Guardado bloqueado: comprobá el estado de la base de datos arriba.":sucio()?"Cambios sin guardar.":"Sin cambios pendientes.");}
 function selectorImagen(obj,k,t){
     const bloque=nodo("div","","editor-imagen field-wide");
     const label=nodo("label",t);
@@ -56,6 +57,8 @@ function selectorImagen(obj,k,t){
     const info=nodo("p","JPG, PNG o WEBP · Hasta 15 MB · Compresión automática","imagen-ayuda");
     info.setAttribute("aria-live","polite");
     const quitar=boton("Quitar imagen",()=>{obj[k]="";input.value="";mostrar();actualizar();});
+    const publicar=boton("Guardar cambios",()=>guardar.click());publicar.className="boton";guardarDesdeImagen.add(publicar);
+    const aviso=nodo("p","","imagen-ayuda imagen-resultado");aviso.setAttribute("role","status");
     function mostrar(){
         const valor=obj[k]||"";
         const hay=Boolean(valor&&imagenValida(valor));
@@ -72,11 +75,11 @@ function selectorImagen(obj,k,t){
             if(turno!==generacion)return;
             const anterior=obj[k];obj[k]=dato;
             if(tamContenido(datos)>MAX_CONTENIDO){obj[k]=anterior;throw Error("El contenido supera el espacio disponible. Quitá otra imagen o elegí una más pequeña.");}
-            mostrar();info.textContent="Imagen lista para publicar · "+file.name;
-        }catch(e){if(turno===generacion){info.textContent=e.message;}}
+            mostrar();info.textContent="Imagen seleccionada · "+file.name;aviso.textContent="Todavía no publicada. Presioná Guardar cambios.";
+        }catch(e){if(turno===generacion){info.textContent=e.message;aviso.textContent="La imagen no se modificó.";}}
         finally{procesando--;input.disabled=false;quitar.disabled=false;input.value="";actualizar();}
     });
-    bloque.append(label,vista,vacio,info,quitar);mostrar();
+    const fila=nodo("div","","editor-actions");fila.append(quitar,publicar);bloque.append(label,vista,vacio,info,aviso,fila);mostrar();
     return bloque;
 }
 function camposDe(obj,def){const g=nodo("div","","editor-fields");for(const [k,t] of def){if(k==="imagen"||k==="fotoPerfil"){g.append(selectorImagen(obj,k,t));continue;}const largo=/descripcion|sobreMi|detalle|^en$/.test(k),l=nodo("label",t,largo?"field-wide":""),i=nodo(largo?"textarea":"input");i.value=obj[k]??"";i.maxLength=largo?6000:500;if(largo)i.rows=3;if(k==="email")i.type="email";if(["github","linkedin","link","contactoEndpoint"].includes(k))i.type="url";i.addEventListener("input",()=>{obj[k]=i.value;actualizar();});l.append(i);g.append(l);}return g;}
@@ -84,7 +87,24 @@ function dibujar(){form.replaceChildren();for(const b of document.querySelectorA
 function validar(){if(!datos.nombre?.trim()||!datos.titulo?.trim())throw Error("Completá nombre y título.");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email||""))throw Error("Correo de contacto inválido.");if(datos.contactoEndpoint&&!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(datos.contactoEndpoint))throw Error("Endpoint de Formspree inválido.");const url=v=>!v||/^https?:\/\//i.test(v)&&(()=>{try{return !!new URL(v).hostname;}catch{return false;}})();const img=imagenValida;if(!url(datos.github)||!url(datos.linkedin)||!img(datos.fotoPerfil))throw Error("Revisá enlaces o imagen de perfil.");for(const k of ["experiencia","proyectos","tecnologias","formacion"])for(const it of datos[k]||[]){if(!(it.titulo||it.nombre||"").trim()||!url(it.link)||!img(it.imagen))throw Error("Revisá títulos, enlaces e imágenes de "+k+".");}if(tamContenido(datos)>MAX_CONTENIDO)throw Error("El contenido supera el espacio disponible. Reducí o quitá alguna imagen.");return copia(datos);}
 for(const b of document.querySelectorAll("[data-seccion]"))b.addEventListener("click",()=>{seccion=b.dataset.seccion;dibujar();});
 form.addEventListener("submit",e=>e.preventDefault());
-guardar.addEventListener("click",async()=>{if(!habilitado||!acciones.autorizado()||guardando||procesando)return;try{const d=validar();if(!confirm("¿Publicar cambios?"))return;guardando=true;actualizar("Guardando…");await acciones.guardar(d);base=copia(d);actualizar("Cambios publicados correctamente.");}catch(e){actualizar(e.code==="permission-denied"?"Firestore rechazó el guardado. Revisá las reglas.":"No se pudo guardar: "+e.message);}finally{guardando=false;guardar.disabled=!habilitado||procesando>0||!sucio();$("restaurar").disabled=!sucio();}});
+guardar.addEventListener("click",async()=>{
+    if(!habilitado||!acciones.autorizado()||guardando||procesando)return;
+    if(!sucio())return;
+    let resultado="";
+    try{
+        const d=validar();
+        if(!confirm("¿Publicar todos los cambios del portfolio?"))return;
+        guardando=true;actualizar("Guardando en Firebase…");
+        await acciones.guardar(d);
+        base=copia(d);resultado="Cambios publicados correctamente.";
+    }catch(e){
+        console.warn("Guardado del portfolio:",e.code||e.message);
+        resultado=e.code==="permission-denied"?"Firebase no permite guardar. Publicá las reglas de firestore.rules en Firebase Console. Tu borrador sigue disponible.":e.code==="resource-exhausted"?"Firebase alcanzó un límite. Tu borrador sigue disponible.":e.code==="unavailable"?"Firebase no está disponible. Reintentá. Tu borrador sigue disponible.":"No se pudo guardar: "+e.message;
+    }finally{
+        guardando=false;actualizar(resultado);
+        for(const a of form.querySelectorAll(".imagen-resultado"))a.textContent=resultado;
+    }
+});
 $("restaurar").addEventListener("click",()=>{if(confirm("¿Descartar el borrador?")){generacion++;datos=copia(base);dibujar();}});
 const archivo=()=> "const datosPorDefecto = "+JSON.stringify(datos,null,4)+";\n";
 $("copiar").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(archivo());actualizar("Respaldo copiado.");}catch{actualizar("No se pudo copiar. Usá Descargar archivo.");}});

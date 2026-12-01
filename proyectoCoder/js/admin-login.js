@@ -1,5 +1,5 @@
 import {configurado,iniciarAuth,leerContenido,guardarContenido} from "./firebase-service.js";
-import {iniciarEditor} from "./editor.js?v=adjuntos-1";
+import {iniciarEditor} from "./editor.js?v=adjuntos-2";
 const $=id=>document.getElementById(id);
 const login=$("login-admin"),panel=$("panel-admin"),form=$("form-login"),estado=$("login-status"),ingresar=$("ingresar");
 let sesion,conexion,editor,revision=0,dbLista=false;
