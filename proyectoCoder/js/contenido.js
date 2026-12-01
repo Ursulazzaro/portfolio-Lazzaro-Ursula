@@ -201,7 +201,7 @@ const datosPorDefecto = {
             "categoria": "Desarrollo web"
         }
     ],
-    "contactoEndpoint": "",
+    "contactoEndpoint": "https://formspree.io/f/xeagyqwn",
     "tituloEn": "Forensics & Integrity Services | Information Systems Engineering Student",
     "fraseEn": "Analyzing bugs, building solutions.",
     "sobreMiEn": "I study Information Systems Engineering at UTN FRLP and work in Forensics & Integrity Services. I enjoy understanding how things work, analyzing data and building useful solutions. Here I share projects I have worked on during my studies.",

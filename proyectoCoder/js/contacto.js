@@ -2,7 +2,8 @@ const formulario = document.getElementById("contact-form");
 const enviar = document.getElementById("contact-submit");
 const estadoContacto = document.getElementById("contact-status");
 const privacidad = formulario.querySelector(".contact-privacy");
-const endpoint = datos.contactoEndpoint || "";
+// Los documentos publicados antes de configurar Formspree pueden tener el campo vacío.
+const endpoint = datos.contactoEndpoint || datosPorDefecto.contactoEndpoint || "";
 const endpointValido = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
 const correo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email||"") ? datos.email : "";
 const local = (es,en) => ingles ? en : es;
