@@ -92,6 +92,7 @@ function aplicarIdioma() {
     document.querySelector(".marca").setAttribute("aria-label", "Ursula Lazzaro · Home");
     document.getElementById("cv-link").href = "cv-en.html";
     document.querySelector(".barra-nav").setAttribute("aria-label", "Main navigation");
+    document.querySelector(".acceso-login").setAttribute("aria-label", "Login · Private access");
     for (const nodo of document.querySelectorAll("nav a, .hero-saludo, .hero-acciones a, .salto-contenido, main h2, .contact-form label, .contact-form button, .contact-privacy, .footer-links a, .section-intro, .contact-info > p, .contact-aside > p, .contact-aside > h3, .contact-aside > a, .footer p, .volver-arriba")) {
         for (const hijo of nodo.childNodes) {
             if (hijo.nodeType === Node.TEXT_NODE) {

@@ -25,6 +25,30 @@ function texto(id, valor) {
     document.getElementById(id).textContent = valor || "";
 }
 
+// Resaltar la sección actual sin interferir con la navegación por teclado.
+const enlacesNav = [...menu.querySelectorAll('a[href^="#"]')];
+const seccionesNav = enlacesNav.map(enlace => document.getElementById(enlace.hash.slice(1))).filter(Boolean);
+let navPendiente = false;
+function actualizarNavegacion() {
+    navPendiente = false;
+    const limite = document.querySelector(".site-nav-publica").getBoundingClientRect().bottom + 36;
+    let activa = seccionesNav[0];
+    for (const seccion of seccionesNav) {
+        if (seccion.getBoundingClientRect().top <= limite) activa = seccion;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) activa = seccionesNav.at(-1);
+    for (const enlace of enlacesNav) {
+        if (enlace.hash === "#" + activa?.id) enlace.setAttribute("aria-current", "location");
+        else enlace.removeAttribute("aria-current");
+    }
+}
+function programarNavegacion() {
+    if (!navPendiente) { navPendiente = true; requestAnimationFrame(actualizarNavegacion); }
+}
+window.addEventListener("scroll", programarNavegacion, {passive:true});
+window.addEventListener("resize", programarNavegacion);
+programarNavegacion();
+
 function enlaceSeguro(valor) {
     try {
         const url = new URL(valor);
