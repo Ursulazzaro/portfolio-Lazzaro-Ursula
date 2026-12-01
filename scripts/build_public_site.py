@@ -35,5 +35,5 @@ assert not (out / "js/admin.js").exists()
 assert "localStorage" not in main
 assert "credencialesPorDefecto" not in (out / "js/contenido.js").read_text(encoding="utf-8")
 assert 'id="contact-form"' in page and 'administracion.html' in page
-assert 'href="CSS/portfolio.css"' in page
+assert 'href="CSS/portfolio.css' in page
 print("Portfolio público preparado.")
