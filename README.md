@@ -53,6 +53,8 @@ python -m http.server 8000 --directory _site
 
 El script prepara una copia de solo lectura en `_site` sin las páginas de administración ni sus credenciales. GitHub Pages debe estar configurado con GitHub Actions como origen de publicación. Los cambios en el código fuente disparan el workflow `Publish public portfolio`.
 
+Para probar la demo local, se pueden usar las credenciales de ejemplo definidas en `js/data.js`. No son credenciales reales.
+
 La demo local usa almacenamiento del navegador: no tiene autenticación de servidor ni modifica la página pública. No debe utilizarse para guardar datos sensibles. El contacto público se realiza por correo o LinkedIn; no hay un servicio de envío de formularios configurado.
 
 ## Proyectos

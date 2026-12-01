@@ -204,7 +204,7 @@ const datosPorDefecto = {
 const credencialesPorDefecto = {
     usuario: "admin",
     password: "demo-local",
-    claveSeguridad: "2025"
+    claveSeguridad: "demo-local"
 };
 
 function obtenerDatos() {
@@ -263,14 +263,14 @@ function normalizarDatos(datos) {
 
 function normalizarLista(lista, listaDefault, tipo) {
     return lista.map((item, index) => {
-        const itemDefault = listaDefault[index] || {};
+        const itemDefault = listaDefault.find(defaultItem => defaultItem.id === item.id) || {};
 
         return {
             id: item.id || Date.now() + index,
             titulo: item.titulo || itemDefault.titulo || "Sin título",
             fecha: item.fecha || itemDefault.fecha || "Sin fecha",
             descripcion: item.descripcion || itemDefault.descripcion || "Sin descripción",
-            imagen: item.imagen || itemDefault.imagen || "img/Fondo.png",
+            imagen: item.imagen ?? itemDefault.imagen ?? "",
             link: item.link || itemDefault.link || "",
             categoria: item.categoria || itemDefault.categoria || tipo
         };
