@@ -1,6 +1,7 @@
 const ingles = new URLSearchParams(location.search).get("lang") === "en";
 
 const etiquetas = {
+    "Hablemos.":"Let’s talk.", "¿Tenés una idea, un proyecto o una oportunidad? Me encantaría conocerla.":"Have an idea, a project or an opportunity? I’d love to hear about it.",
     "Administración": "Administration", "Enviame un mensaje": "Send me a message", "Nombre": "Name", "Correo electrónico": "Email", "Motivo": "Subject", "Mensaje": "Message", "Enviar mensaje": "Send message", "Al enviar, tu mensaje se procesa mediante Formspree.": "Your message is processed by Formspree.",
     "Algunos de los sistemas en los que trabajé durante la carrera y mis proyectos personales.": "Selected systems I worked on during my studies and personal projects.",
     "Currículum": "Resume", "Mi perfil profesional": "My professional profile", "Consultá mi experiencia, formación y proyectos en una versión preparada para guardar como PDF.": "View my experience, education and projects in a version ready to save as PDF.",
