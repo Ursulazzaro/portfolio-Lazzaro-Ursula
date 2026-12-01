@@ -30,8 +30,40 @@ h1, h2, h3, p { margin: 0; }
 .barra-nav a:hover { color: var(--rosa); }
 .selector-idioma { color: var(--rosa); border: 1px solid var(--line); padding: 4px 10px; border-radius: 6px; font-weight: 700; }
 .menu-toggle { display: none; color: var(--rosa); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer; }
-.hero { min-height: min(760px, calc(100svh - 58px)); display: grid; place-items: center; text-align: center; padding: 90px 22px 75px; background: linear-gradient(180deg,rgba(13,13,13,.56),#0d0d0d 96%), url("../img/Fondo.png") center/cover no-repeat; }
-.hero-content { max-width: 970px; }
+.hero {
+    min-height: min(760px, calc(100svh - 58px));
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 90px 22px 75px;
+    position: relative;
+    isolation: isolate;
+    background:
+        linear-gradient(180deg, rgba(13,13,13,.16) 0%, rgba(13,13,13,.23) 48%, rgba(13,13,13,.40) 84%, #0d0d0d 100%),
+        url("../img/Fondo.png") center center / cover no-repeat;
+}
+.hero-content {
+    max-width: 970px;
+    position: relative;
+    z-index: 1;
+}
+.hero-content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -24px -8px;
+    background: radial-gradient(ellipse at center, rgba(13,13,13,.32) 0%, rgba(13,13,13,.12) 56%, transparent 75%);
+    pointer-events: none;
+}
+.hero-saludo, .hero-titulo, #frase {
+    text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 16px rgba(0,0,0,.7);
+}
+.hero h1 {
+    filter: drop-shadow(0 3px 12px rgba(0,0,0,.65));
+}
+.hero .boton {
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+}
 .hero-saludo { color: var(--rosa); font-size: 1rem; letter-spacing: .08em; }
 .hero h1 { font-size: clamp(3.1rem, 9vw, 7rem); font-weight: 900; line-height: 1.06; letter-spacing: -.055em; margin: 16px 0 20px; }
 .hero h1 span { color: var(--violeta); background: var(--gradient); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
