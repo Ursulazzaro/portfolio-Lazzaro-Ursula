@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Ursula Lazzaro</title>
+    <title>Ursula Lazzaro | Portfolio</title>
+    <meta name="description" content="Portfolio de Ursula Lazzaro, estudiante avanzada de Ingeniería en Sistemas de la Información. Desarrollo de software, análisis de datos y Forensics.">
+    <meta name="theme-color" content="#0d0d0d">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 </head>
 <body>
+    <a class="salto-contenido" href="#contenido">Ir al contenido</a>
 
     <a href="pages/admin-home.html" id="volverAdmin" class="volver-admin oculto"><i class="fa-solid fa-arrow-left"></i>Volver al perfil</a>
 
-    <nav class="barra-nav">
+    <nav class="barra-nav" aria-label="Navegación principal">
         <a href="#inicio"><i class="fa-solid fa-house"></i> Inicio</a>
         <a href="#sobre-mi"><i class="fa-solid fa-user"></i> Sobre mí</a>
         <a href="#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
@@ -25,37 +28,39 @@
 
     <header id="inicio" class="hero">
         <div class="hero-content">
-            <p class="hero-saludo">Hola, soy Ursula Lazzaro 👋</p>
+            <p class="hero-saludo">Hola, soy</p>
 
             <h1>
-                <span>Analista</span>
-                <strong>Sistemas de la Informacion</strong>
+                <span>Ursula</span>
+                <strong>Lazzaro</strong>
             </h1>
 
-            <h2 id="titulo"></h2>
-            <p id="frase"></p>
+            <h2 id="titulo">Estudiante avanzada de Ingeniería en Sistemas</h2>
+            <p id="frase">Analizando bugs, creando soluciones.</p>
 
+            <a class="boton hero-proyectos" href="#proyectos">Ver mis proyectos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
             <div class="social-buttons">
-                <a id="githubHero" class="social-btn" target="_blank" aria-label="GitHub">
+                <a id="githubHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
                 </a>
 
-                <a id="linkedinHero" class="social-btn" target="_blank" aria-label="LinkedIn">
+                <a id="linkedinHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin-in"></i>
                 </a>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="contenido">
         <section id="sobre-mi" class="seccion">
             <h2>Sobre mí</h2>
 
             <div class="about-container">
-                <img id="fotoPerfil" src="img/foto-ursula.jpg" alt="Foto de Ursula" class="foto-circular">
+                <img id="fotoPerfil" src="img/foto-ursula.jpg" alt="Ursula Lazzaro" width="230" height="230" loading="lazy" class="foto-circular">
 
                 <div class="about-text">
                     <p id="sobreMi"></p>
+                    <p class="formacion"><strong>UTN FRLP</strong> · Ingeniería en Sistemas de la Información</p>
                 </div>
             </div>
         </section>
@@ -81,7 +86,7 @@
                     <p class="section-label">Contacto</p>
                     <h2>¿Querés contactarme?</h2>
                     <p>
-                        Completá el formulario y recibo tu mensaje directamente en mi correo.
+                        Si querés conversar sobre algún proyecto, una oportunidad laboral o simplemente conectar, podés escribirme por correo o LinkedIn.
                     </p>
 
                     <div class="contact-links">
@@ -90,41 +95,26 @@
                             <span id="email"></span>
                         </a>
 
-                        <a id="githubFooter" href="#" target="_blank">
+                        <a id="githubFooter" href="#" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-github"></i>
                             GitHub
                         </a>
 
-                        <a id="linkedinFooter" href="#" target="_blank">
+                        <a id="linkedinFooter" href="#" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-linkedin-in"></i>
                             LinkedIn
                         </a>
                     </div>
                 </div>
 
-                <form
-                    class="contact-form"
-                    action="https://formspree.io/f/TU_ID_DE_FORMULARIO"
-                    method="POST"
-                >
-                    <input type="hidden" name="_subject" value="Nuevo contacto desde portfolio">
-
-                    <input type="text" name="nombre" placeholder="Tu nombre" required>
-                    <input type="email" name="email" placeholder="Tu email" required>
-                    <input type="text" name="motivo" placeholder="Motivo del contacto" required>
-                    <textarea name="mensaje" placeholder="Mensaje" required></textarea>
-
-                    <button type="submit" class="boton boton-full">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        Enviar mensaje
-                    </button>
-                </form>
+                <div class="contact-aside"><p class="section-label">También en GitHub</p><h3>¿Querés ver el código?</h3><p>En mis repositorios comparto proyectos académicos y personales.</p><a class="boton boton-secundario" href="https://github.com/Ursulazzaro" target="_blank" rel="noopener noreferrer">Ver mi GitHub</a></div>
             </div>
         </section>
+        <noscript><p class="seccion">Para ver los proyectos y la experiencia, habilitá JavaScript o visitá <a href="https://github.com/Ursulazzaro">mi GitHub</a>.</p></noscript>
     </main>
 
     <footer class="footer">
-        <p>© 2025 Ursula Lazzaro. Portfolio desarrollado con HTML, CSS y JavaScript.</p>
+        <p>Ursula Lazzaro · Hecho con HTML, CSS y JavaScript.</p>
     </footer>
 
     <script src="js/data.js"></script>

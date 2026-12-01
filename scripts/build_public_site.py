@@ -5,7 +5,9 @@ import shutil
 
 src = Path("proyectoCoder")
 out = Path("_site")
-out.mkdir(exist_ok=True)
+if out.exists():
+    shutil.rmtree(out)
+out.mkdir()
 shutil.copytree(src / "CSS", out / "CSS", dirs_exist_ok=True)
 shutil.copytree(src / "img", out / "img", dirs_exist_ok=True)
 (out / "js").mkdir(exist_ok=True)
@@ -34,4 +36,8 @@ main = main.replace('target="_blank"', 'target="_blank" rel="noopener noreferrer
 assert (out / "CSS/style.css").is_file()
 assert "pages/admin-" not in page and "TU_ID_DE_FORMULARIO" not in page
 assert "credencialesPorDefecto" not in public_data
+assert not (out / 'pages').exists()
+assert 'localStorage' not in main
+assert 'contact-aside' in page
+assert 'href="CSS/style.css"' in page
 print("Public portfolio prepared; admin pages, credentials and unconfigured form excluded.")

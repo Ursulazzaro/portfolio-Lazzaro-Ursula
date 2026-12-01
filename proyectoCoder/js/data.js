@@ -5,7 +5,7 @@ const datosPorDefecto = {
     fotoPerfil: "img/foto-ursula.jpg",
 
     sobreMi:
-        "Soy Ursula Lazzaro, estudiante avanzada de Ingeniería en Sistemas de la Información en la UTN FRLP. Me interesa el análisis, la planificación, el QA y el desarrollo de software. Busco integrarme al mundo tecnológico retándome constantemente y aportando valor en cada proyecto.",
+        "Estudio Ingeniería en Sistemas de la Información en la UTN FRLP y trabajo en Forensics & Integrity Services. Me gusta entender cómo funcionan las cosas, analizar datos y desarrollar soluciones que sean útiles. En este espacio comparto algunos de los proyectos que fui construyendo durante la carrera.",
 
     email: "Lazzaroursula02@gmail.com",
     github: "https://github.com/Ursulazzaro",
@@ -16,10 +16,19 @@ const datosPorDefecto = {
             id: 1,
             titulo: "EY Argentina",
             fecha: "2024 - Actualidad",
-            descripcion: "Participación en proyectos vinculados a integridad, análisis de datos y seguimiento de procesos.",
+            descripcion: "Análisis de datos, detección de anomalías, automatización, eDiscovery y apoyo a investigaciones corporativas.",
             imagen: "img/ey.png",
             link: "https://www.ey.com/",
             categoria: "Forensics & Integrity Services"
+        },
+        {
+            id: 4,
+            titulo: "Cliente del sector bancario",
+            fecha: "Experiencia temporal",
+            descripcion: "Conciliaciones bancarias, clasificación de movimientos y automatización de procesos financieros.",
+            imagen: "",
+            link: "",
+            categoria: "FinOps"
         },
         {
             id: 2,
@@ -43,42 +52,158 @@ const datosPorDefecto = {
 
     proyectos: [
         {
-            id: 1,
-            titulo: "Sistema de Reserva de Pádel",
-            fecha: "2024",
-            descripcion: "Sistema de reservas con autenticación y gestión de usuarios.",
-            imagen: "img/proyecto-padel.png",
-            link: "",
-            categoria: "Aplicación web"
+            "id": 3,
+            "titulo": "Sistema de Posgrados UTN FRLP",
+            "fecha": "2026",
+            "descripcion": "Sistema de gestión académica. Trabajé en el frontend, especialmente en los flujos de inscripción, gestión de legajos, filtros y pruebas.",
+            "imagen": "",
+            "link": "https://github.com/Ursulazzaro/postgrados_frlp",
+            "categoria": "React · TypeScript · FastAPI · PostgreSQL"
         },
         {
-            id: 2,
-            titulo: "Portfolio Web",
-            fecha: "2025",
-            descripcion: "Portfolio moderno desarrollado con HTML, CSS y JavaScript.",
-            imagen: "img/proyecto-portfolio.png",
-            link: "https://github.com/Ursulazzaro",
-            categoria: "Frontend"
+            "id": 4,
+            "titulo": "LearnPath",
+            "fecha": "2026",
+            "descripcion": "Proyecto académico orientado a organizar recorridos de aprendizaje, cursos y aportes de usuarios.",
+            "imagen": "",
+            "link": "https://github.com/Ursulazzaro/LearnPath",
+            "categoria": "React · FastAPI · PostgreSQL"
+        },
+        {
+            "id": 1,
+            "titulo": "Los Ciruelos",
+            "fecha": "2024",
+            "descripcion": "Sistema de reservas de pádel con gestión de turnos, usuarios y canchas.",
+            "imagen": "img/proyecto-padel.png",
+            "link": "https://github.com/Ursulazzaro/Proyecto-los-ciruelos",
+            "categoria": "Angular · Spring Boot · MySQL"
+        },
+        {
+            "id": 2,
+            "titulo": "Portfolio web",
+            "fecha": "2025 – actualidad",
+            "descripcion": "Portfolio personal responsive con JavaScript puro. Incluye una demo local de administración y una versión pública de solo lectura.",
+            "imagen": "img/proyecto-portfolio.png",
+            "link": "https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula",
+            "categoria": "HTML · CSS · JavaScript"
         }
     ],
 
     tecnologias: [
-        { id: 1, nombre: "HTML", icono: "fa-brands fa-html5", categoria: "Frontend" },
-        { id: 2, nombre: "CSS", icono: "fa-brands fa-css3-alt", categoria: "Frontend" },
-        { id: 3, nombre: "JavaScript", icono: "fa-brands fa-js", categoria: "Frontend" },
-        { id: 4, nombre: "Python", icono: "fa-brands fa-python", categoria: "Lenguaje" },
-        { id: 5, nombre: "Git", icono: "fa-brands fa-git-alt", categoria: "Herramienta" },
-        { id: 6, nombre: "GitHub", icono: "fa-brands fa-github", categoria: "Herramienta" },
-        { id: 7, nombre: "SQL", icono: "fa-solid fa-database", categoria: "Base de datos" },
-        { id: 8, nombre: "Firebase", icono: "fa-solid fa-fire", categoria: "Backend as a Service" },
-        { id: 9, nombre: "Postman", icono: "fa-solid fa-paper-plane", categoria: "Testing/API" },
-        { id: 10, nombre: "Excel", icono: "fa-solid fa-file-excel", categoria: "Análisis de datos" }
+        {
+            "id": 1,
+            "nombre": "Python",
+            "icono": "fa-brands fa-python",
+            "categoria": "Lenguajes"
+        },
+        {
+            "id": 2,
+            "nombre": "Java",
+            "icono": "fa-brands fa-java",
+            "categoria": "Lenguajes"
+        },
+        {
+            "id": 3,
+            "nombre": "JavaScript",
+            "icono": "fa-brands fa-js",
+            "categoria": "Lenguajes"
+        },
+        {
+            "id": 4,
+            "nombre": "TypeScript",
+            "icono": "fa-solid fa-code",
+            "categoria": "Lenguajes"
+        },
+        {
+            "id": 5,
+            "nombre": "HTML / CSS",
+            "icono": "fa-brands fa-html5",
+            "categoria": "Desarrollo web"
+        },
+        {
+            "id": 6,
+            "nombre": "React",
+            "icono": "fa-brands fa-react",
+            "categoria": "Desarrollo web"
+        },
+        {
+            "id": 7,
+            "nombre": "Angular",
+            "icono": "fa-brands fa-angular",
+            "categoria": "Desarrollo web"
+        },
+        {
+            "id": 8,
+            "nombre": "FastAPI",
+            "icono": "fa-solid fa-bolt",
+            "categoria": "Desarrollo web"
+        },
+        {
+            "id": 9,
+            "nombre": "Spring Boot",
+            "icono": "fa-solid fa-leaf",
+            "categoria": "Desarrollo web"
+        },
+        {
+            "id": 10,
+            "nombre": "SQL",
+            "icono": "fa-solid fa-database",
+            "categoria": "Datos y bases de datos"
+        },
+        {
+            "id": 11,
+            "nombre": "PostgreSQL",
+            "icono": "fa-solid fa-database",
+            "categoria": "Datos y bases de datos"
+        },
+        {
+            "id": 12,
+            "nombre": "MySQL",
+            "icono": "fa-solid fa-database",
+            "categoria": "Datos y bases de datos"
+        },
+        {
+            "id": 13,
+            "nombre": "Excel",
+            "icono": "fa-solid fa-file-excel",
+            "categoria": "Datos y bases de datos"
+        },
+        {
+            "id": 14,
+            "nombre": "Git / GitHub",
+            "icono": "fa-brands fa-git-alt",
+            "categoria": "Herramientas"
+        },
+        {
+            "id": 15,
+            "nombre": "Docker",
+            "icono": "fa-brands fa-docker",
+            "categoria": "Herramientas"
+        },
+        {
+            "id": 16,
+            "nombre": "Postman",
+            "icono": "fa-solid fa-paper-plane",
+            "categoria": "Herramientas"
+        },
+        {
+            "id": 17,
+            "nombre": "Vitest / Pytest",
+            "icono": "fa-solid fa-vial",
+            "categoria": "Herramientas"
+        },
+        {
+            "id": 18,
+            "nombre": "Firebase",
+            "icono": "fa-solid fa-fire",
+            "categoria": "Desarrollo web"
+        }
     ]
 };
 
 const credencialesPorDefecto = {
     usuario: "admin",
-    password: "1234",
+    password: "demo-local",
     claveSeguridad: "2025"
 };
 

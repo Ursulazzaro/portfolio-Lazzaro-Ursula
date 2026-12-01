@@ -1,107 +1,105 @@
 const datos = obtenerDatos();
-const volverAdmin = document.getElementById("volverAdmin");
 
-document.getElementById("titulo").textContent = datos.titulo;
-document.getElementById("frase").textContent = datos.frase;
-document.getElementById("sobreMi").textContent = datos.sobreMi;
-document.getElementById("email").textContent = datos.email;
-
-const fotoSobreMi = document.querySelector(".foto-circular");
-
-if (fotoSobreMi) {
-    fotoSobreMi.src = datos.fotoPerfil;
-    fotoSobreMi.onerror = () => {
-        fotoSobreMi.src = "img/Fondo.png";
-    };
+function texto(id, valor) {
+    document.getElementById(id).textContent = valor || "";
 }
 
-document.getElementById("githubHero").href = datos.github;
-document.getElementById("linkedinHero").href = datos.linkedin;
-document.getElementById("emailFooter").href = `mailto:${datos.email}`;
-document.getElementById("githubFooter").href = datos.github;
-document.getElementById("linkedinFooter").href = datos.linkedin;
+function enlaceSeguro(valor) {
+    try {
+        const url = new URL(valor);
+        return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch {
+        return "";
+    }
+}
 
-const experienciaLista = document.getElementById("experiencia-lista");
-const proyectosLista = document.getElementById("proyectos-lista");
-const tecnologiasLista = document.getElementById("tecnologias-lista");
+function elemento(etiqueta, clase, contenido) {
+    const nodo = document.createElement(etiqueta);
+    if (clase) nodo.className = clase;
+    if (contenido) nodo.textContent = contenido;
+    return nodo;
+}
 
-datos.experiencia.forEach(item => {
-    experienciaLista.innerHTML += `
-        <article class="card card-con-imagen premium-card">
-            <div class="card-image-wrapper">
-                <img src="${item.imagen}" alt="${item.titulo}" onerror="this.src='img/Fondo.png'">
-            </div>
+function imagenLocal(valor) {
+    return typeof valor === "string" && /^img\/[\w.-]+$/.test(valor) ? valor : "";
+}
 
-            <div class="card-body">
-                <span class="card-badge">${item.categoria || "Experiencia"}</span>
+texto("titulo", datos.titulo);
+texto("frase", datos.frase);
+texto("sobreMi", datos.sobreMi);
+texto("email", datos.email);
+const foto = document.getElementById("fotoPerfil");
+foto.src = imagenLocal(datos.fotoPerfil) || "img/foto-ursula.jpg";
+for (const [id, valor] of [["githubHero", datos.github], ["linkedinHero", datos.linkedin], ["githubFooter", datos.github], ["linkedinFooter", datos.linkedin]]) {
+    const link = document.getElementById(id);
+    const url = enlaceSeguro(valor);
+    if (url) link.href = url;
+    else link.removeAttribute("href");
+}
+const email = document.getElementById("emailFooter");
+if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email || "")) email.href = "mailto:" + datos.email;
+else email.removeAttribute("href");
 
-                <div class="card-top">
-                    <h3>${item.titulo}</h3>
-                    <span>${item.fecha}</span>
-                </div>
+function tarjeta(item, proyecto) {
+    const card = elemento("article", "card premium-card");
+    const imagen = imagenLocal(item.imagen);
+    if (imagen) {
+        const wrapper = elemento("div", "card-image-wrapper");
+        const img = elemento("img");
+        img.src = imagen;
+        img.alt = "";
+        img.loading = "lazy";
+        img.addEventListener("error", () => wrapper.remove(), { once: true });
+        wrapper.append(img);
+        card.append(wrapper);
+    }
+    const body = elemento("div", "card-body");
+    body.append(elemento("span", "card-badge", item.categoria));
+    const top = elemento("div", "card-top");
+    top.append(elemento("h3", "", item.titulo), elemento("span", "", item.fecha));
+    body.append(top, elemento("p", "", item.descripcion));
+    const url = enlaceSeguro(item.link);
+    if (url) {
+        const link = elemento("a", "card-link", proyecto ? "Ver repositorio ↗" : "Ver empresa ↗");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", link.textContent + ": " + item.titulo);
+        body.append(link);
+    }
+    card.append(body);
+    return card;
+}
 
-                <p>${item.descripcion}</p>
+for (const [id, items, proyecto] of [["experiencia-lista", datos.experiencia, false], ["proyectos-lista", datos.proyectos, true]]) {
+    const lista = document.getElementById(id);
+    lista.replaceChildren(...items.map(item => tarjeta(item, proyecto)));
+}
 
-                ${
-                    item.link
-                    ? `
-                        <a href="${item.link}" target="_blank" class="card-link">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            Ver empresa
-                        </a>
-                    `
-                    : ""
-                }
-            </div>
-        </article>
-    `;
-});
+const grupos = new Map();
+for (const tecnologia of datos.tecnologias) {
+    const nombre = tecnologia.categoria || "Otras";
+    if (!grupos.has(nombre)) grupos.set(nombre, []);
+    grupos.get(nombre).push(tecnologia);
+}
+const tecnologias = document.getElementById("tecnologias-lista");
+tecnologias.classList.add("tecnologias-grupos");
+for (const [categoria, items] of grupos) {
+    const grupo = elemento("section", "grupo-tecnologias");
+    grupo.append(elemento("h3", "", categoria));
+    const lista = elemento("div", "lista-tecnologias");
+    for (const item of items) {
+        const chip = elemento("span", "tecnologia");
+        const icono = elemento("i", item.icono);
+        icono.setAttribute("aria-hidden", "true");
+        chip.append(icono, document.createTextNode(item.nombre));
+        lista.append(chip);
+    }
+    grupo.append(lista);
+    tecnologias.append(grupo);
+}
 
-datos.proyectos.forEach(proyecto => {
-    proyectosLista.innerHTML += `
-        <article class="card proyecto-card-img premium-card">
-            <div class="card-image-wrapper">
-                <img src="${proyecto.imagen}" alt="${proyecto.titulo}" onerror="this.src='img/Fondo.png'">
-            </div>
-
-            <div class="card-body">
-                <span class="card-badge">${proyecto.categoria || "Proyecto"}</span>
-
-                <div class="card-top">
-                    <h3>${proyecto.titulo}</h3>
-                    <span>${proyecto.fecha}</span>
-                </div>
-
-                <p>${proyecto.descripcion}</p>
-
-                ${
-                    proyecto.link
-                    ? `
-                        <a href="${proyecto.link}" target="_blank" class="card-link">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            Ver proyecto
-                        </a>
-                    `
-                    : ""
-                }
-            </div>
-        </article>
-    `;
-});
-
-datos.tecnologias.forEach(tecnologia => {
-    tecnologiasLista.innerHTML += `
-        <article class="skill-card">
-            <div class="skill-icon">
-                <i class="${tecnologia.icono}"></i>
-            </div>
-
-            <span>${tecnologia.nombre}</span>
-            <small>${tecnologia.categoria || "Tecnología"}</small>
-        </article>
-    `;
-});
-
+const volverAdmin = document.getElementById("volverAdmin");
 if (volverAdmin && localStorage.getItem("adminLogueado") === "true") {
     volverAdmin.classList.remove("oculto");
 }

@@ -1,32 +1,65 @@
-Portfolio Web — Ursula Lazzaro
+# Portfolio | Ursula Lazzaro
 
-El objetivo del proyecto fue construir un portfolio moderno, editable y totalmente responsive, sin utilizar frameworks externos.
+Mi portfolio personal, desarrollado como proyecto de práctica de desarrollo web. Reúne mi experiencia laboral, formación, tecnologías y algunos de los sistemas en los que trabajé durante la carrera.
 
-El portfolio incluye un panel privado de administración.
+Soy estudiante avanzada de Ingeniería en Sistemas de la Información en la UTN FRLP y trabajo en Forensics & Integrity Services. La idea del sitio es tener un lugar donde mostrar lo que voy aprendiendo y construyendo.
 
-Tecnologías utilizadas
-HTML5
-CSS3
-JavaScript Vanilla
-FontAwesome
-LocalStorage API
+**Sitio:** [Ver portfolio](https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/) · [LinkedIn](https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/)
 
-El proyecto fue adaptado para:
-Desktop
-Tablet
-Mobile
+## Tecnologías
 
+HTML5, CSS3, JavaScript sin frameworks, Font Awesome y LocalStorage para la demo de administración. El diseño se adapta a escritorio y pantallas pequeñas. La versión pública se prepara con Python y se publica mediante GitHub Actions y GitHub Pages.
 
-Durante el desarrollo se trabajó:
-manipulación del DOM
-renderizado dinámico
-validaciones
-organización frontend
-modularización JavaScript
-diseño responsive
-UX/UI
-manejo de estado con localStorage
+## Ejecutar en local
 
-LinkedIn: https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/
+Desde Git Bash:
 
+```bash
+git clone https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula.git
+cd portfolio-Lazzaro-Ursula
+python -m http.server 8000 --directory proyectoCoder
+```
 
+Abrir http://localhost:8000. También se puede usar un servidor estático desde VS Code.
+
+## Organización
+
+```text
+proyectoCoder/
+├── index.html
+├── CSS/style.css
+├── img/
+├── js/
+│   ├── data.js
+│   ├── main.js
+│   ├── auth.js
+│   └── admin.js
+└── pages/
+    ├── admin-login.html
+    └── admin-home.html
+scripts/build_public_site.py
+.github/workflows/pages.yml
+Prototipado.pdf
+```
+
+Los datos del perfil están en `js/data.js`; `main.js` se encarga de mostrarlos. Los archivos de administración pertenecen a una demo local y no se incluyen en la publicación.
+
+## Versión pública
+
+```bash
+python scripts/build_public_site.py
+python -m http.server 8000 --directory _site
+```
+
+El script prepara una copia de solo lectura en `_site` sin las páginas de administración ni sus credenciales. GitHub Pages debe estar configurado con GitHub Actions como origen de publicación. Los cambios en el código fuente disparan el workflow `Publish public portfolio`.
+
+La demo local usa almacenamiento del navegador: no tiene autenticación de servidor ni modifica la página pública. No debe utilizarse para guardar datos sensibles. El contacto público se realiza por correo o LinkedIn; no hay un servicio de envío de formularios configurado.
+
+## Proyectos
+
+- Sistema de Posgrados UTN FRLP
+- LearnPath
+- Sistema de reservas Los Ciruelos
+- Portfolio personal
+
+El archivo de prototipado se conserva como parte del trabajo original.
