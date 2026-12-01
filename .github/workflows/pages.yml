@@ -25,6 +25,7 @@ jobs:
         run: |
           node --check _site/js/data.js
           node --check _site/js/main.js
+          node --check _site/js/idioma.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

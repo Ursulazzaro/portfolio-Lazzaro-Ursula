@@ -1245,3 +1245,22 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Experiencia, formación y detalles */
+.hero-acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.timeline { max-width: 820px; margin: auto; padding-left: 24px; border-left: 2px solid var(--violeta); display: grid; gap: 20px; }
+.timeline-card { position: relative; padding: 0; background: rgba(70,0,150,.13); }
+.timeline-card::before { content: ""; position: absolute; left: -31px; top: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--fucsia); box-shadow: 0 0 0 4px #20152c; }
+.timeline-card .card-top { margin-bottom: 8px; }
+.detalle-proyecto { width: 100%; margin: 14px 0 0; border-top: 1px solid rgba(179,102,255,.25); padding-top: 12px; }
+.detalle-proyecto summary { color: var(--rosa); cursor: pointer; font-size: .92rem; font-weight: 600; }
+.detalle-proyecto p { margin-top: 10px; font-size: .92rem; }
+.formacion-card { min-height: 120px; }
+#idioma { border: 1px solid rgba(255,179,255,.3); border-radius: 4px; color: var(--rosa); }
+@media(max-width: 760px) {
+    html { scroll-padding-top: 155px; }
+    .timeline { padding-left: 16px; }
+    .timeline-card::before { left: -23px; }
+    .timeline-card .card-body { padding: 18px; }
+    .hero-acciones { gap: 8px; }
+}

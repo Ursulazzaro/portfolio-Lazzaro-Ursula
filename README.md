@@ -6,6 +6,13 @@ Soy estudiante avanzada de Ingeniería en Sistemas de la Información en la UTN 
 
 **Sitio:** [Ver portfolio](https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/) · [LinkedIn](https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/)
 
+## Qué incluye
+
+- Presentación, experiencia en formato de línea de tiempo, formación y proyectos con detalles desplegables.
+- Navegación en español e inglés, con selector de idioma.
+- CV público resumido en ambos idiomas, descargable como HTML y preparado para imprimir o guardar como PDF.
+- Contacto directo por correo y LinkedIn.
+
 ## Tecnologías
 
 HTML5, CSS3, JavaScript sin frameworks, Font Awesome y LocalStorage para la demo de administración. El diseño se adapta a escritorio y pantallas pequeñas. La versión pública se prepara con Python y se publica mediante GitHub Actions y GitHub Pages.
@@ -27,11 +34,14 @@ Abrir http://localhost:8000. También se puede usar un servidor estático desde 
 ```text
 proyectoCoder/
 ├── index.html
+├── cv.html
+├── cv-en.html
 ├── CSS/style.css
 ├── img/
 ├── js/
 │   ├── data.js
 │   ├── main.js
+│   ├── idioma.js
 │   ├── auth.js
 │   └── admin.js
 └── pages/
@@ -51,7 +61,7 @@ python scripts/build_public_site.py
 python -m http.server 8000 --directory _site
 ```
 
-El script prepara una copia de solo lectura en `_site` sin las páginas de administración ni sus credenciales. GitHub Pages debe estar configurado con GitHub Actions como origen de publicación. Los cambios en el código fuente disparan el workflow `Publish public portfolio`.
+El script prepara una copia de solo lectura en `_site` sin las páginas de administración ni sus credenciales. Para la primera publicación, entrar en Settings → Pages y elegir GitHub Actions como origen. En Actions, ejecutar `Publish public portfolio` desde la rama `master`. Una vez habilitado Pages, los cambios en el código fuente disparan el workflow `Publish public portfolio`.
 
 Para probar la demo local, se pueden usar las credenciales de ejemplo definidas en `js/data.js`. No son credenciales reales.
 

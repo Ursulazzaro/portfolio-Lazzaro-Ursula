@@ -1,4 +1,5 @@
-const datos = obtenerDatos();
+const datos = datosSegunIdioma(obtenerDatos());
+aplicarIdioma();
 
 function texto(id, valor) {
     document.getElementById(id).textContent = valor || "";
@@ -41,9 +42,9 @@ if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email || "")) email.href = "mailto:"
 else email.removeAttribute("href");
 
 function tarjeta(item, proyecto) {
-    const card = elemento("article", "card premium-card");
+    const card = elemento("article", proyecto ? "card premium-card" : "card timeline-card");
     const imagen = imagenLocal(item.imagen);
-    if (imagen) {
+    if (imagen && proyecto) {
         const wrapper = elemento("div", "card-image-wrapper");
         const img = elemento("img");
         img.src = imagen;
@@ -58,9 +59,14 @@ function tarjeta(item, proyecto) {
     const top = elemento("div", "card-top");
     top.append(elemento("h3", "", item.titulo), elemento("span", "", item.fecha));
     body.append(top, elemento("p", "", item.descripcion));
+    if (proyecto && detalles[item.id]) {
+        const detalle = elemento("details", "detalle-proyecto");
+        detalle.append(elemento("summary", "", traducir("Detalles del proyecto")), elemento("p", "", detalles[item.id][ingles ? "en" : "es"]));
+        body.append(detalle);
+    }
     const url = enlaceSeguro(item.link);
     if (url) {
-        const link = elemento("a", "card-link", proyecto ? "Ver repositorio ↗" : "Ver empresa ↗");
+        const link = elemento("a", "card-link", traducir(proyecto ? "Ver repositorio ↗" : "Ver empresa ↗"));
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -97,6 +103,13 @@ for (const [categoria, items] of grupos) {
     }
     grupo.append(lista);
     tecnologias.append(grupo);
+}
+
+const listaFormacion = document.getElementById("formacion-lista");
+for (const item of formacion) {
+    const card = elemento("article", "card formacion-card");
+    card.append(elemento("h3", "", item.titulo), elemento("p", "", ingles ? item.en : item.descripcion));
+    listaFormacion.append(card);
 }
 
 const volverAdmin = document.getElementById("volverAdmin");

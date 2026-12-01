@@ -6,6 +6,7 @@
     <title>Ursula Lazzaro | Portfolio</title>
     <meta name="description" content="Portfolio de Ursula Lazzaro, estudiante avanzada de Ingeniería en Sistemas de la Información. Desarrollo de software, análisis de datos y Forensics.">
     <meta name="theme-color" content="#0d0d0d">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -22,8 +23,10 @@
         <a href="#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
         <a href="#proyectos"><i class="fa-solid fa-code"></i> Proyectos</a>
         <a href="#tecnologias"><i class="fa-solid fa-layer-group"></i> Tecnologías</a>
+        <a href="#formacion"><i class="fa-solid fa-graduation-cap"></i> Formación</a>
         <a href="#contacto"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
         <a href="pages/admin-login.html"><i class="fa-solid fa-lock"></i> Admin</a>
+        <a id="idioma" href="?lang=en" lang="en">EN</a>
     </nav>
 
     <header id="inicio" class="hero">
@@ -38,7 +41,10 @@
             <h2 id="titulo">Estudiante avanzada de Ingeniería en Sistemas</h2>
             <p id="frase">Analizando bugs, creando soluciones.</p>
 
-            <a class="boton hero-proyectos" href="#proyectos">Ver mis proyectos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            <div class="hero-acciones">
+                <a class="boton hero-proyectos" href="#proyectos">Ver mis proyectos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                <a class="boton boton-secundario hero-proyectos" id="cv-link" href="cv.html">Ver CV</a>
+            </div>
             <div class="social-buttons">
                 <a id="githubHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
@@ -67,7 +73,7 @@
 
         <section id="experiencia" class="seccion">
             <h2>Experiencia</h2>
-            <div id="experiencia-lista" class="grid"></div>
+            <div id="experiencia-lista" class="timeline"></div>
         </section>
 
         <section id="proyectos" class="seccion">
@@ -78,6 +84,11 @@
         <section id="tecnologias" class="seccion">
             <h2>Tecnologías</h2>
             <div id="tecnologias-lista" class="grid"></div>
+        </section>
+
+        <section id="formacion" class="seccion">
+            <h2>Formación y cursos</h2>
+            <div id="formacion-lista" class="grid"></div>
         </section>
 
         <section id="contacto" class="contact-section">
@@ -118,6 +129,7 @@
     </footer>
 
     <script src="js/data.js"></script>
+    <script src="js/idioma.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
