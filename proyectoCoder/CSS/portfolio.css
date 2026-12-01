@@ -82,8 +82,30 @@ h1, h2, h3, p { margin: 0; }
 .boton { display: inline-flex; gap: 9px; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 8px; text-decoration: none; font-size: .92rem; font-weight: 700; border: 1px solid transparent; background: linear-gradient(115deg,#6a00ff,#8540cb); color: white; transition: transform .18s ease; }
 .boton:hover { transform: translateY(-2px); }
 .boton-secundario { background: rgba(23,19,29,.65); border-color: var(--violeta); color: var(--rosa); }
-.social-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 25px; }
-.social-btn { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--rosa); font-size: 1.1rem; }
+.social-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 43px);
+    place-items: center;
+    gap: 12px;
+    width: max-content;
+    margin: 25px auto 0;
+}
+.social-btn {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--rosa);
+    font-size: 1.1rem;
+}
+.social-btn i { display: block; line-height: 1; text-align: center; }
 .social-btn:hover { border-color: var(--fucsia); }
 main { width: min(1100px, calc(100% - 48px)); margin: auto; }
 .seccion { padding: 76px 0; border-top: 1px solid var(--line); }
