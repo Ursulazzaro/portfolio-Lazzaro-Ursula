@@ -86,6 +86,15 @@ const datosPorDefecto = {
             "imagen": "img/proyecto-portfolio.png",
             "link": "https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula",
             "categoria": "HTML · CSS · JavaScript"
+        },
+        {
+            "id": 5,
+            "titulo": "Perfil de GitHub",
+            "fecha": "2026",
+            "descripcion": "Perfil personalizado con temas claro y oscuro, gráficos SVG y estadísticas de actividad automatizadas.",
+            "imagen": "",
+            "link": "https://github.com/Ursulazzaro/Ursulazzaro",
+            "categoria": "Markdown · SVG · Python · GitHub Actions"
         }
     ],
 

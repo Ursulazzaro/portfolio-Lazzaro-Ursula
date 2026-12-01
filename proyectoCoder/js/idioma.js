@@ -1,6 +1,10 @@
 const ingles = new URLSearchParams(location.search).get("lang") === "en";
 
 const etiquetas = {
+    "Algunos de los sistemas en los que trabajé durante la carrera y mis proyectos personales.": "Selected systems I worked on during my studies and personal projects.",
+    "Currículum": "Resume", "Mi perfil profesional": "My professional profile", "Consultá mi experiencia, formación y proyectos en una versión preparada para guardar como PDF.": "View my experience, education and projects in a version ready to save as PDF.",
+    "Ursula Lazzaro · HTML, CSS y JavaScript.": "Ursula Lazzaro · HTML, CSS and JavaScript.", "Volver arriba ↑": "Back to top ↑",
+    "Perfil de GitHub": "GitHub profile", "Otras": "Other",
     "Inicio": "Home", "Sobre mí": "About me", "Experiencia": "Experience",
     "Proyectos": "Projects", "Tecnologías": "Technologies", "Formación": "Education",
     "Formación y cursos": "Education & training", "Contacto": "Contact",
@@ -31,6 +35,7 @@ const experienciaEn = {
 };
 
 const proyectosEn = {
+    5: "Custom GitHub profile with light and dark themes, automated SVG graphics and contribution activity.",
     3: "Academic management system. I worked on frontend enrollment workflows, records, filters and testing.",
     4: "Academic project for organizing learning paths, courses and user contributions.",
     1: "Padel reservation system with time slots, users and court management.",
@@ -38,6 +43,7 @@ const proyectosEn = {
 };
 
 const detalles = {
+    5: { es: "El perfil utiliza Markdown y SVG, con un workflow de GitHub Actions que actualiza los gráficos a partir de datos de GitHub.", en: "The profile uses Markdown and SVG, with a GitHub Actions workflow that refreshes graphics using GitHub data." },
     3: {
         es: "Mi trabajo se centró en el frontend: inscripción, revisión de documentación, gestión de legajos, filtros, componentes compartidos y pruebas de interfaz.",
         en: "My frontend work focused on enrollment, document review, academic records, filters, shared components and interface tests."
@@ -81,9 +87,13 @@ function aplicarIdioma() {
     enlace.textContent = "ES";
     enlace.href = "?lang=es";
     enlace.lang = "es";
+    enlace.setAttribute("aria-label", "Ver en español");
+    document.getElementById("menu-toggle").setAttribute("aria-label", "Open menu");
+    document.getElementById("cv-contacto").href = "cv-en.html";
+    document.querySelector(".marca").setAttribute("aria-label", "Ursula Lazzaro · Home");
     document.getElementById("cv-link").href = "cv-en.html";
     document.querySelector(".barra-nav").setAttribute("aria-label", "Main navigation");
-    for (const nodo of document.querySelectorAll("nav a, .hero-saludo, .hero-acciones a, .salto-contenido, main h2, .contact-info > p, .contact-aside > p, .contact-aside > h3, .contact-aside > a, .footer p")) {
+    for (const nodo of document.querySelectorAll("nav a, .hero-saludo, .hero-acciones a, .salto-contenido, main h2, .section-intro, .contact-info > p, .contact-aside > p, .contact-aside > h3, .contact-aside > a, .footer p, .volver-arriba")) {
         for (const hijo of nodo.childNodes) {
             if (hijo.nodeType === Node.TEXT_NODE) {
                 const valor = hijo.textContent.trim();

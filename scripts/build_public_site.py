@@ -8,7 +8,8 @@ out = Path("_site")
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
-shutil.copytree(src / "CSS", out / "CSS", dirs_exist_ok=True)
+(out / "CSS").mkdir()
+shutil.copy2(src / "CSS/portfolio.css", out / "CSS/portfolio.css")
 shutil.copytree(src / "img", out / "img", dirs_exist_ok=True)
 (out / "js").mkdir(exist_ok=True)
 for name in ("cv.html", "cv-en.html"):
@@ -34,7 +35,7 @@ main = main.replace('const volverAdmin = document.getElementById("volverAdmin");
 main = re.sub(r'if\s*\(volverAdmin\s*&&.*?\n\}', '', main, flags=re.S)
 (out / "js/main.js").write_text(main, encoding="utf-8")
 (out / ".nojekyll").touch()
-assert (out / "CSS/style.css").is_file()
+assert (out / "CSS/portfolio.css").is_file()
 assert "pages/admin-" not in page and "TU_ID_DE_FORMULARIO" not in page
 assert "credencialesPorDefecto" not in public_data
 assert not (out / 'pages').exists()
@@ -43,5 +44,5 @@ assert 'contact-aside' in page
 assert (out / "img/favicon.svg").is_file()
 assert (out / "cv.html").is_file() and (out / "cv-en.html").is_file()
 assert (out / "js/idioma.js").is_file()
-assert 'href="CSS/style.css"' in page
+assert 'href="CSS/portfolio.css"' in page
 print("Public portfolio prepared; admin pages, credentials and unconfigured form excluded.")

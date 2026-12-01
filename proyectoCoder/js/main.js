@@ -1,5 +1,25 @@
 const datos = datosSegunIdioma(obtenerDatos());
 aplicarIdioma();
+document.documentElement.classList.add("js");
+const menu = document.getElementById("menu-principal");
+const menuToggle = document.getElementById("menu-toggle");
+function cerrarMenu() {
+    menu.classList.remove("abierto");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", ingles ? "Open menu" : "Abrir menú");
+}
+menuToggle.addEventListener("click", () => {
+    if (menu.classList.contains("abierto")) cerrarMenu();
+    else {
+        menu.classList.add("abierto");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", ingles ? "Close menu" : "Cerrar menú");
+    }
+});
+menu.addEventListener("click", event => { if (event.target.closest("a")) cerrarMenu(); });
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.classList.contains("abierto")) { cerrarMenu(); menuToggle.focus(); }
+});
 
 function texto(id, valor) {
     document.getElementById(id).textContent = valor || "";
@@ -53,6 +73,14 @@ function tarjeta(item, proyecto) {
         img.addEventListener("error", () => wrapper.remove(), { once: true });
         wrapper.append(img);
         card.append(wrapper);
+    } else if (proyecto) {
+        const wrapper = elemento("div", "card-image-wrapper project-cover");
+        const contenido = elemento("div");
+        const icono = elemento("i", "fa-solid fa-code");
+        icono.setAttribute("aria-hidden", "true");
+        contenido.append(icono, elemento("span", "", ingles ? "Development project" : "Proyecto de desarrollo"));
+        wrapper.append(contenido);
+        card.append(wrapper);
     }
     const body = elemento("div", "card-body");
     body.append(elemento("span", "card-badge", item.categoria));
@@ -77,7 +105,11 @@ function tarjeta(item, proyecto) {
     return card;
 }
 
-for (const [id, items, proyecto] of [["experiencia-lista", datos.experiencia, false], ["proyectos-lista", datos.proyectos, true]]) {
+for (const [id, items, proyecto] of [["experiencia-lista", [...datos.experiencia].sort((a,b) => {
+    const orden = [1,4,3,2];
+    const prioridad = id => orden.includes(id) ? orden.indexOf(id) : orden.length;
+    return prioridad(a.id) - prioridad(b.id);
+}), false], ["proyectos-lista", datos.proyectos, true]]) {
     const lista = document.getElementById(id);
     lista.replaceChildren(...items.map(item => tarjeta(item, proyecto)));
 }

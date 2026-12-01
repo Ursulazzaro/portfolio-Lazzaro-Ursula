@@ -15,7 +15,7 @@ Soy estudiante avanzada de Ingeniería en Sistemas de la Información en la UTN 
 
 ## Tecnologías
 
-HTML5, CSS3, JavaScript sin frameworks, Font Awesome y LocalStorage para la demo de administración. El diseño se adapta a escritorio y pantallas pequeñas. La versión pública se prepara con Python y se publica mediante GitHub Actions y GitHub Pages.
+HTML5, CSS3, JavaScript sin frameworks, Font Awesome y LocalStorage para la demo de administración. El sitio mantiene el tema oscuro del diseño original, con navegación adaptable y una hoja de estilos independiente de la demo. La versión pública se prepara con Python y se publica mediante GitHub Actions y GitHub Pages.
 
 ## Ejecutar en local
 
@@ -36,7 +36,9 @@ proyectoCoder/
 ├── index.html
 ├── cv.html
 ├── cv-en.html
-├── CSS/style.css
+├── CSS/
+│   ├── portfolio.css   # sitio público
+│   └── style.css       # demo de administración
 ├── img/
 ├── js/
 │   ├── data.js
@@ -52,7 +54,7 @@ scripts/build_public_site.py
 Prototipado.pdf
 ```
 
-Los datos del perfil están en `js/data.js`; `main.js` se encarga de mostrarlos. Los archivos de administración pertenecen a una demo local y no se incluyen en la publicación.
+Los datos del perfil están en `js/data.js`; `main.js` se encarga de mostrarlos y `idioma.js` de las traducciones. Los archivos de administración pertenecen a una demo local y no se incluyen en la publicación.
 
 ## Versión pública
 
@@ -73,5 +75,6 @@ La demo local usa almacenamiento del navegador: no tiene autenticación de servi
 - LearnPath
 - Sistema de reservas Los Ciruelos
 - Portfolio personal
+- Perfil de GitHub personalizado
 
 El archivo de prototipado se conserva como parte del trabajo original.

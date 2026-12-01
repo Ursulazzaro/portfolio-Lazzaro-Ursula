@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#0d0d0d">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
-    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/portfolio.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 </head>
@@ -17,28 +17,29 @@
 
     <a href="pages/admin-home.html" id="volverAdmin" class="volver-admin oculto"><i class="fa-solid fa-arrow-left"></i>Volver al perfil</a>
 
-    <nav class="barra-nav" aria-label="Navegación principal">
-        <a href="#inicio"><i class="fa-solid fa-house"></i> Inicio</a>
-        <a href="#sobre-mi"><i class="fa-solid fa-user"></i> Sobre mí</a>
-        <a href="#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
-        <a href="#proyectos"><i class="fa-solid fa-code"></i> Proyectos</a>
-        <a href="#tecnologias"><i class="fa-solid fa-layer-group"></i> Tecnologías</a>
-        <a href="#formacion"><i class="fa-solid fa-graduation-cap"></i> Formación</a>
-        <a href="#contacto"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
-        <a href="pages/admin-login.html"><i class="fa-solid fa-lock"></i> Admin</a>
-        <a id="idioma" href="?lang=en" lang="en">EN</a>
-    </nav>
+    <div class="site-nav">
+        <a class="marca" href="#inicio" aria-label="Ursula Lazzaro · Inicio">UL<span>.</span></a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <nav id="menu-principal" class="barra-nav" aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#tecnologias">Tecnologías</a>
+            <a href="#formacion">Formación</a>
+            <a href="#contacto">Contacto</a>
+            <a href="pages/admin-login.html">Admin</a>
+        </nav>
+        <a class="selector-idioma" id="idioma" href="?lang=en" lang="en" aria-label="View in English">EN</a>
+    </div>
 
     <header id="inicio" class="hero">
         <div class="hero-content">
             <p class="hero-saludo">Hola, soy</p>
 
-            <h1>
-                <span>Ursula</span>
-                <strong>Lazzaro</strong>
-            </h1>
+            <h1>Ursula <span>Lazzaro</span></h1>
 
-            <h2 id="titulo">Estudiante avanzada de Ingeniería en Sistemas</h2>
+            <p class="hero-titulo" id="titulo">Estudiante avanzada de Ingeniería en Sistemas</p>
             <p id="frase">Analizando bugs, creando soluciones.</p>
 
             <div class="hero-acciones">
@@ -46,11 +47,11 @@
                 <a class="boton boton-secundario hero-proyectos" id="cv-link" href="cv.html">Ver CV</a>
             </div>
             <div class="social-buttons">
-                <a id="githubHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <a href="https://github.com/Ursulazzaro" id="githubHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
                 </a>
 
-                <a id="linkedinHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/" id="linkedinHero" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin-in"></i>
                 </a>
             </div>
@@ -65,7 +66,7 @@
                 <img id="fotoPerfil" src="img/foto-ursula.jpg" alt="Ursula Lazzaro" width="230" height="230" loading="lazy" class="foto-circular">
 
                 <div class="about-text">
-                    <p id="sobreMi"></p>
+                    <p id="sobreMi">Estudio Ingeniería en Sistemas de la Información en la UTN FRLP y trabajo en Forensics &amp; Integrity Services.</p>
                     <p class="formacion"><strong>UTN FRLP</strong> · Ingeniería en Sistemas de la Información</p>
                 </div>
             </div>
@@ -78,6 +79,7 @@
 
         <section id="proyectos" class="seccion">
             <h2>Proyectos</h2>
+            <p class="section-intro">Algunos de los sistemas en los que trabajé durante la carrera y mis proyectos personales.</p>
             <div id="proyectos-lista" class="grid"></div>
         </section>
 
@@ -118,14 +120,20 @@
                     </div>
                 </div>
 
-                <div class="contact-aside"><p class="section-label">También en GitHub</p><h3>¿Querés ver el código?</h3><p>En mis repositorios comparto proyectos académicos y personales.</p><a class="boton boton-secundario" href="https://github.com/Ursulazzaro" target="_blank" rel="noopener noreferrer">Ver mi GitHub</a></div>
+                <div class="contact-aside">
+                    <p class="section-label">Currículum</p>
+                    <h3>Mi perfil profesional</h3>
+                    <p>Consultá mi experiencia, formación y proyectos en una versión preparada para guardar como PDF.</p>
+                    <a class="boton boton-secundario" id="cv-contacto" href="cv.html">Ver CV</a>
+                </div>
             </div>
         </section>
         <noscript><p class="seccion">Para ver los proyectos y la experiencia, habilitá JavaScript o visitá <a href="https://github.com/Ursulazzaro">mi GitHub</a>.</p></noscript>
     </main>
 
     <footer class="footer">
-        <p>Ursula Lazzaro · Hecho con HTML, CSS y JavaScript.</p>
+        <p>Ursula Lazzaro · HTML, CSS y JavaScript.</p>
+        <a href="#inicio" class="volver-arriba">Volver arriba ↑</a>
     </footer>
 
     <script src="js/data.js"></script>
