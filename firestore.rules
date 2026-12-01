@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function esAdmin() {
-      return request.auth != null && request.auth.uid == "REEMPLAZAR_UID_ADMIN";
+      return request.auth != null && request.auth.uid == "Y93s8L4WlPhzGMURWwJEpUIie1E3";
     }
     function contenidoValido() {
       let d = request.resource.data;

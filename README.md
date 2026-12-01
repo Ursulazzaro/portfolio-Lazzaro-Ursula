@@ -80,8 +80,8 @@ La demo local usa almacenamiento del navegador: no tiene autenticación de servi
 1. Crear un proyecto en Firebase Console (sin activar facturación si no se necesita).
 2. Registrar una aplicación web y habilitar Authentication → Email/Password.
 3. Crear manualmente la cuenta administradora en Authentication → Users. Copiar su UID. No se incluye un formulario de registro.
-4. Crear Cloud Firestore en modo producción y publicar el contenido de `firestore.rules`, sustituyendo `REEMPLAZAR_UID_ADMIN` por el UID real. Solo ese UID puede escribir en `portfolio/publico`. El contenido de ese documento es público; no guardar secretos.
-5. En `proyectoCoder/js/firebase-config.mjs`, sustituir `null` por el objeto de configuración web y completar `adminUid` con el mismo UID. No incluir contraseñas, tokens privados ni claves de servicio. Añadir `ursulazzaro.github.io` a los dominios autorizados de Authentication si corresponde.
+4. Crear Cloud Firestore en modo producción y publicar el contenido de `firestore.rules`, que ya contiene el UID autorizado. Solo ese UID puede escribir en `portfolio/publico`. El contenido de ese documento es público; no guardar secretos.
+5. La configuración web y el UID autorizado ya están definidos en `proyectoCoder/js/firebase-config.mjs`. No incluir contraseñas, tokens privados ni claves de servicio. Añadir `ursulazzaro.github.io` a los dominios autorizados de Authentication si corresponde.
 6. Guardar los cambios en GitHub. Abrir Administración, iniciar sesión y probar el guardado. Comprobar también que otra cuenta no puede escribir y que cerrar sesión oculta el editor.
 
 Sin configuración, la administración permanece bloqueada y el sitio utiliza los datos estáticos. Firebase Authentication verifica la sesión y las reglas de Firestore controlan el acceso de escritura. Los CV y traducciones detalladas siguen editándose en GitHub.
